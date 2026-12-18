@@ -1,0 +1,1667 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050D17">
+<title>EarnMap - your working money app</title>
+<meta name="description" content="EarnMap turns each payment you receive into a clear plan, one relevant money lesson and a small habit you can repeat. Works on this device, no account needed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23050D17'/%3E%3Cpath d='M6 21l6-7 5 4 9-10' stroke='%2334D399' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+
+  :root{
+    --bg:#050D17;
+    --emerald:#34D399; --emerald-deep:#0FA36B; --mint:#A7F3D0;
+    --t1:#F4F9FC; --t2:rgba(228,239,247,.85); --t3:rgba(206,222,235,.72);
+    --glass:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 48%,rgba(255,255,255,.075)),rgba(7,19,32,.52);
+    --glass-strong:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.06) 50%,rgba(255,255,255,.10));
+    --edge:rgba(255,255,255,.20);
+    --blur:blur(24px) saturate(160%);
+    --shadow:0 30px 64px -34px rgba(0,0,0,.9),0 2px 10px rgba(0,0,0,.28);
+    --hi:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(255,255,255,.05);
+    --r:24px;
+    --font-d:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --font-b:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--font-b);background:var(--bg);color:var(--t2);line-height:1.6;font-size:16.5px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+  h1,h2,h3{font-family:var(--font-d);font-weight:800;letter-spacing:-.028em;line-height:1.08;margin:0;color:var(--t1);text-wrap:pretty}
+  p{margin:0}
+  a{color:inherit;text-decoration:none}
+  ul,ol{margin:0;padding:0;list-style:none}
+  img,svg{max-width:100%}
+  .wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px}
+  .sr,.skip{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .skip:focus{position:fixed;top:12px;left:12px;width:auto;height:auto;clip:auto;background:#fff;color:#08131F;padding:10px 16px;border-radius:10px;z-index:99}
+  :focus-visible{outline:3px solid var(--emerald);outline-offset:3px;border-radius:8px}
+
+  /* dimensional background */
+  .aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(125% 95% at 50% -12%,#10314D 0%,#0A1B2C 38%,#050D17 78%)}
+  .aurora span{position:absolute;border-radius:50%;filter:blur(80px);opacity:.66;will-change:transform}
+  .aurora span:nth-child(1){width:58vw;height:58vw;right:-8vw;top:-18vw;background:radial-gradient(circle,rgba(16,185,129,.85),rgba(16,185,129,0) 66%);animation:drift1 26s ease-in-out infinite alternate}
+  .aurora span:nth-child(2){width:52vw;height:52vw;left:-16vw;top:20vh;background:radial-gradient(circle,rgba(34,211,238,.55),rgba(34,211,238,0) 68%);animation:drift2 32s ease-in-out infinite alternate}
+  .aurora span:nth-child(3){width:50vw;height:50vw;right:-12vw;bottom:-10vh;background:radial-gradient(circle,rgba(79,70,229,.55),rgba(79,70,229,0) 68%);animation:drift3 29s ease-in-out infinite alternate}
+  .aurora span:nth-child(4){width:40vw;height:40vw;left:32vw;top:52vh;background:radial-gradient(circle,rgba(16,185,129,.45),rgba(16,185,129,0) 70%);animation:drift1 36s ease-in-out infinite alternate-reverse}
+  @keyframes drift1{to{transform:translate3d(-4vw,5vh,0) scale(1.12)}}
+  @keyframes drift2{to{transform:translate3d(6vw,-4vh,0) scale(1.08)}}
+  @keyframes drift3{to{transform:translate3d(-5vw,-6vh,0) scale(1.15)}}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(80% 70% at 50% 30%,#000 10%,transparent 85%)}
+
+  /* glass primitives */
+  .glass,.loop-card,.track,.alloc-demo,.learn-formats,.bridge-table,.promise,.boundary,.road-list,.not-building,.card-form,.faq-list details,.strip-inner,.try-scenario,.scenario-options button,.app-card{
+    position:relative;
+    background:var(--glass);
+    border:1px solid var(--edge);
+    -webkit-backdrop-filter:var(--blur);
+    backdrop-filter:var(--blur);
+    box-shadow:var(--shadow),var(--hi);
+  }
+  .glass::before,.loop-card::before,.track::before,.alloc-demo::before,.bridge-table::before,.promise::before,.boundary::before,.not-building::before,.card-form::before,.strip-inner::before,.try-scenario::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+    background:linear-gradient(155deg,rgba(255,255,255,.55),rgba(255,255,255,0) 38%,rgba(255,255,255,0) 62%,rgba(255,255,255,.16));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+  }
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-d);font-weight:700;font-size:15px;padding:13px 22px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;position:relative}
+  .btn-primary{background:linear-gradient(180deg,#3FE0A6,#0FA36B);color:#03251A;box-shadow:0 14px 34px -12px rgba(16,185,129,.75),inset 0 1px 0 rgba(255,255,255,.5)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 18px 40px -12px rgba(16,185,129,.9),inset 0 1px 0 rgba(255,255,255,.55)}
+  .btn-ghost{border-color:rgba(255,255,255,.22);color:var(--t1);background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  .btn-ghost:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35)}
+  .btn-sm{padding:9px 16px;font-size:14px}
+  .btn-wide{width:100%}
+
+  /* nav */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(10,22,36,.62);box-shadow:0 18px 40px -30px rgba(0,0,0,.9);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.09)}
+  .nav-inner{display:flex;align-items:center;gap:28px;height:68px}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--t1)}
+  .brand-mark{width:30px;height:30px;flex:none;filter:drop-shadow(0 4px 12px rgba(16,185,129,.35))}
+  .brand-name{font-family:var(--font-d);font-weight:800;font-size:19px;letter-spacing:-.03em}
+  .nav-links{display:flex;gap:26px;margin-left:auto}
+  .nav-links a{color:rgba(230,240,247,.72);font-size:14.5px;font-weight:500;transition:color .18s}
+  .nav-links a:hover{color:#fff}
+  .nav-cta{margin-left:4px}
+  .nav-burger{display:none;background:none;border:0;padding:10px;cursor:pointer}
+  .nav-burger span{display:block;width:20px;height:2px;background:#fff;border-radius:2px}
+  .nav-burger span+span{margin-top:5px}
+  .mobile-menu{display:none;flex-direction:column;gap:2px;padding:8px 24px 18px;border-top:1px solid rgba(255,255,255,.08);background:rgba(6,17,28,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+  .mobile-menu a{color:rgba(230,240,247,.86);padding:12px 0;font-weight:500;border-bottom:1px solid rgba(255,255,255,.07)}
+  .mobile-menu .btn{margin-top:12px;color:#03251A;border:0}
+
+  /* hero */
+  .hero{position:relative;padding:84px 0 100px}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#9BEBC8;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);padding:8px 15px;border-radius:999px;margin-bottom:26px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 4px rgba(52,211,153,.18)}
+  h1{font-size:clamp(38px,4.5vw,58px);letter-spacing:-.038em}
+  h1 em{font-style:normal;display:block;background:linear-gradient(100deg,#8BF0C6,#34D399 55%,#5FE3B4);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{font-size:18px;color:var(--t2);margin-top:22px;max-width:33em;line-height:1.62;text-wrap:pretty}
+  .hero-facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;padding-top:26px;border-top:1px solid rgba(255,255,255,.12);font-size:13.5px;color:var(--t3)}
+  .hero-facts strong{color:#fff;font-family:var(--font-d);font-size:15px;margin-right:6px}
+
+  /* waitlist forms */
+  .waitlist.inline{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:34px;max-width:520px}
+  .waitlist.inline input{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;padding:14px 18px;border-radius:999px;font-size:15px;font-family:inherit;width:100%;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+  .waitlist.inline input::placeholder{color:rgba(214,230,240,.5)}
+  .waitlist.inline input:focus{border-color:var(--emerald);outline:none;box-shadow:0 0 0 4px rgba(52,211,153,.16),inset 0 1px 0 rgba(255,255,255,.2)}
+  .waitlist.inline .form-note{grid-column:1/-1;font-size:13px;color:var(--t3);margin-top:2px}
+  .waitlist.inline .form-status{grid-column:1/-1}
+  .form-status{font-size:14px;margin-top:10px;color:#9BEBC8}
+  .form-status.error{color:#FFB4A8}
+
+  /* phone */
+  .hero-art{display:flex;justify-content:center}
+  .phone{position:relative;width:330px;max-width:100%;border-radius:46px;padding:11px;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.04) 45%,rgba(255,255,255,.13)),rgba(6,16,28,.55);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);box-shadow:0 50px 90px -34px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.12)}
+  .phone-top{display:flex;justify-content:center;padding:4px 0 2px}
+  .notch{width:86px;height:18px;border-radius:0 0 14px 14px;background:rgba(0,0,0,.55)}
+  .screen{background:linear-gradient(165deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 60%,rgba(255,255,255,.11)),rgba(7,20,34,.5);border:1px solid rgba(255,255,255,.16);border-radius:36px;padding:16px 14px 10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+  .app-bar{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+  .app-hi{font-size:11px;color:var(--t2);font-weight:500}
+  .app-title{font-family:var(--font-d);font-weight:800;font-size:19px;letter-spacing:-.02em;color:#fff}
+  .app-avatar{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#9BEBC8;display:grid;place-items:center;font-size:11px;font-weight:700}
+  .app-card{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.05)),rgba(6,17,29,.45);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px 13px;margin-bottom:9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 24px -16px rgba(0,0,0,.9)}
+  .app-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--t3);font-weight:600;margin-bottom:4px}
+  .app-amount{font-family:var(--font-d);font-size:27px;font-weight:800;letter-spacing:-.03em;line-height:1.05;color:#fff}
+  .app-meta{font-size:11.5px;color:var(--t2);margin-bottom:9px}
+  .app-income{border-color:rgba(52,211,153,.4);background:linear-gradient(170deg,rgba(52,211,153,.22),rgba(6,17,29,.5))}
+  .app-net{display:flex;justify-content:space-between;font-size:11.5px;color:var(--t1);padding-top:5px}
+  .app-net .neg{color:#FFB4A8;font-weight:600}
+  .app-net.total{border-top:1px dashed rgba(255,255,255,.16);margin-top:6px;padding-top:6px;color:#fff;font-weight:700}
+  .alloc-bar{display:flex;height:9px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.1);margin:8px 0}
+  .alloc-bar i{display:block;height:100%}
+  .alloc-bar i:nth-child(1){background:rgba(255,255,255,.4)}
+  .alloc-bar i:nth-child(2){background:var(--emerald)}
+  .alloc-bar i:nth-child(3){background:var(--mint)}
+  .alloc-legend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:10.5px;color:var(--t2)}
+  .alloc-legend b{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:4px}
+  .alloc-legend .c1{background:rgba(255,255,255,.4)}.alloc-legend .c2{background:var(--emerald)}.alloc-legend .c3{background:var(--mint)}
+  .app-goal{font-family:var(--font-d);font-size:16px;font-weight:800;letter-spacing:-.02em;color:#fff}
+  .app-goal span{font-family:var(--font-b);font-weight:500;font-size:11.5px;color:var(--t3)}
+  .progress{height:7px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:8px;overflow:hidden}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,#0FA36B,#5FE3B4);border-radius:99px;box-shadow:0 0 12px rgba(52,211,153,.5)}
+  .app-lesson{background:linear-gradient(160deg,rgba(52,211,153,.2),rgba(6,17,29,.5));border:1px solid rgba(52,211,153,.28);border-radius:16px;padding:12px 13px;margin-bottom:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+  .lesson-chip{display:inline-block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#9BEBC8;background:rgba(52,211,153,.16);border:1px solid rgba(52,211,153,.3);padding:3px 8px;border-radius:99px;margin-bottom:6px}
+  .app-lesson p{font-size:12.5px;line-height:1.42;color:var(--t2)}
+  .app-tabs{display:flex;justify-content:space-between;font-size:10px;font-weight:600;color:var(--t3);border-top:1px solid rgba(255,255,255,.1);margin-top:4px;padding-top:9px}
+  .app-tabs .on{color:#9BEBC8}
+
+  /* strip */
+  .strip{padding:0 0 8px}
+  .strip-inner{display:flex;align-items:center;gap:26px;flex-wrap:wrap;padding:18px 24px;border-radius:999px}
+  .strip-label{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--t3);white-space:nowrap}
+  .strip-tags{display:flex;flex-wrap:wrap;gap:8px}
+  .strip-tags li{font-size:13.5px;font-weight:600;color:var(--t1);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:6px 14px;border-radius:99px;box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+
+  /* sections */
+  section{padding:88px 0;position:relative}
+  .sec-head{max-width:720px;margin-bottom:44px}
+  .kicker{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7FE3B8;margin-bottom:14px}
+  h2{font-size:clamp(28px,3.3vw,42px)}
+  .sec-lede{margin-top:18px;font-size:17px;color:var(--t2);max-width:40em;text-wrap:pretty}
+
+  /* loop */
+  .loop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .loop-card{border-radius:var(--r);padding:26px 22px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+  .loop-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.26);box-shadow:0 40px 80px -40px rgba(0,0,0,.95),0 0 0 1px rgba(52,211,153,.12),var(--hi)}
+  .loop-num{font-family:var(--font-d);font-size:12px;font-weight:800;letter-spacing:.1em;color:#9BEBC8;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.28);padding:4px 9px;border-radius:9px;display:inline-block;margin-bottom:16px}
+  .loop-card h3{font-size:21px;margin-bottom:10px}
+  .loop-card p{font-size:14.5px;color:var(--t2);line-height:1.55}
+  .loop-tag{font-size:12px!important;color:var(--t3)!important;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);letter-spacing:.02em}
+
+  /* tracker */
+  .tracker-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:start}
+  .feature-list{margin-top:32px;display:grid;gap:18px}
+  .feature-list li{font-size:14.8px;color:var(--t2);line-height:1.6;padding-left:22px;position:relative}
+  .feature-list li::before{content:"";position:absolute;left:0;top:8px;width:9px;height:9px;border-radius:3px;background:var(--emerald);box-shadow:0 0 14px rgba(52,211,153,.7)}
+  .feature-list strong{color:#fff;font-weight:600}
+  .alloc-demo{border-radius:28px;padding:26px}
+  .demo-head{margin-bottom:18px}
+  .demo-label{font-family:var(--font-d);font-weight:700;font-size:15px;color:#fff}
+  .demo-sub{font-size:13px;color:var(--t3);margin-top:5px}
+  .demo-amount{display:flex;justify-content:space-between;align-items:baseline;padding:14px 16px;background:linear-gradient(150deg,rgba(52,211,153,.2),rgba(255,255,255,.05));border:1px solid rgba(52,211,153,.3);border-radius:16px;margin-bottom:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+  .demo-amount span{font-size:13px;color:#9BEBC8;font-weight:600}
+  .demo-amount strong{font-family:var(--font-d);font-size:26px;letter-spacing:-.02em;color:#fff}
+  .demo-rows{display:grid;gap:16px}
+  .demo-row{display:grid;grid-template-columns:1fr 52px;gap:2px 12px;align-items:center}
+  .demo-row label{font-size:13.5px;font-weight:600;color:var(--t1);grid-column:1}
+  .demo-row .hint{font-weight:400;color:var(--t3);font-size:12px}
+  .demo-row output{grid-column:2;grid-row:1/3;text-align:right;font-family:var(--font-d);font-weight:800;font-size:16px;color:#9BEBC8}
+  .demo-row input[type=range]{grid-column:1;width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:99px;background:rgba(255,255,255,.18);outline-offset:6px;margin:6px 0 0;box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+  .demo-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:linear-gradient(180deg,#8BF0C6,#0FA36B);border:2px solid rgba(255,255,255,.55);box-shadow:0 4px 14px rgba(16,185,129,.7);cursor:grab}
+  .demo-row input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#34D399;border:2px solid rgba(255,255,255,.6);cursor:grab}
+  .demo-bar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.12);margin:22px 0 0;box-shadow:inset 0 1px 2px rgba(0,0,0,.45)}
+  .demo-bar i{display:block;height:100%;transition:width .12s linear}
+  .demo-bar .b1{background:rgba(255,255,255,.42)}.demo-bar .b2{background:var(--emerald)}.demo-bar .b3{background:var(--mint)}
+  .demo-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);flex-wrap:wrap}
+  .demo-foot-label{display:block;font-size:12px;color:var(--t3)}
+  .demo-foot strong{font-family:var(--font-d);font-size:22px;letter-spacing:-.02em;color:#fff}
+  .demo-foot strong.over{color:#FFB4A8}
+  .demo-foot-note{font-size:11.5px;color:var(--t3);max-width:19em;line-height:1.45}
+
+  /* courses */
+  .track-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .track{border-radius:var(--r);padding:22px;transition:transform .22s ease,box-shadow .22s ease,border-color .22s}
+  .track:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.26);box-shadow:0 40px 80px -40px rgba(0,0,0,.95),var(--hi)}
+  .track-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .track-dot{width:10px;height:10px;border-radius:3px;flex:none;box-shadow:0 0 12px currentColor}
+  .t1{background:#34D399;color:#34D399}.t2{background:#60A5FA;color:#60A5FA}.t3{background:#FBBF24;color:#FBBF24}.t4{background:#F87171;color:#F87171}.t5{background:#A78BFA;color:#A78BFA}.t6{background:#22D3EE;color:#22D3EE}
+  .track h3{font-size:17px}
+  .track p{font-size:14px;color:var(--t2);line-height:1.55}
+  .track-meta{font-size:11.5px!important;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--t3)!important;margin-top:12px}
+  .learn-formats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px;padding:22px;border-radius:var(--r)}
+  .format{display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:var(--t2);line-height:1.5}
+  .format strong{font-family:var(--font-d);font-size:15px;color:#fff}
+  .try-scenario{display:grid;grid-template-columns:1.25fr .75fr;margin-top:30px;border-radius:28px;overflow:hidden}
+  .scenario-left{padding:34px}
+  .scenario-left h3{font-size:23px;margin-bottom:16px;max-width:20em}
+  .scenario-q{font-size:14px;color:var(--t3);margin-bottom:14px;font-weight:600}
+  .scenario-options{display:grid;gap:9px}
+  .scenario-options button{text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--t1);font-family:inherit;font-size:14px;padding:13px 16px;border-radius:14px;cursor:pointer;transition:background .18s,border-color .18s,transform .18s;line-height:1.45;box-shadow:inset 0 1px 0 rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .scenario-options button:hover{background:rgba(255,255,255,.12);border-color:rgba(52,211,153,.5);transform:translateY(-1px)}
+  .scenario-options button.right{border-color:rgba(52,211,153,.7);background:rgba(52,211,153,.2)}
+  .scenario-options button.wrong{border-color:rgba(248,113,113,.6);background:rgba(248,113,113,.16)}
+  .scenario-result{font-size:14px;line-height:1.55;color:#9BEBC8;margin-top:16px}
+  .scenario-right{background:linear-gradient(160deg,rgba(52,211,153,.14),rgba(255,255,255,.03));border-left:1px solid rgba(255,255,255,.12);padding:34px 30px}
+  .scenario-right p{font-size:14px;color:var(--t2);line-height:1.6;margin-top:14px}
+  .lesson-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9BEBC8;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.3);padding:5px 11px;border-radius:99px}
+  .tick-list{display:grid;gap:9px;margin-top:18px}
+  .tick-list li{font-size:13.5px;color:var(--t2);padding-left:24px;position:relative;line-height:1.5}
+  .tick-list li::before{content:"";position:absolute;left:0;top:6px;width:14px;height:8px;border-left:2px solid var(--emerald);border-bottom:2px solid var(--emerald);transform:rotate(-45deg);filter:drop-shadow(0 0 6px rgba(52,211,153,.6))}
+
+  /* bridge */
+  .bridge-table{border-radius:var(--r);overflow:hidden}
+  .bridge-row{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;padding:18px 24px;border-bottom:1px solid rgba(255,255,255,.09);align-items:center}
+  .bridge-row:last-child{border-bottom:0}
+  .bridge-row span{font-size:14.5px;color:var(--t2)}
+  .bridge-row span:first-child{color:#fff;font-weight:600}
+  .bridge-row span:last-child{padding-left:22px;position:relative}
+  .bridge-row span:last-child::before{content:"→";position:absolute;left:0;color:var(--emerald);font-weight:700}
+  .bridge-head{background:rgba(255,255,255,.06)}
+  .bridge-head span{color:var(--t3)!important;font-size:11.5px!important;text-transform:uppercase;letter-spacing:.09em;font-weight:700!important}
+  .bridge-head span:last-child::before{content:""}
+
+  /* privacy */
+  .privacy-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:56px;align-items:start}
+  .privacy h2{max-width:16em}
+  .promise-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+  .promise{border-radius:18px;padding:18px}
+  .promise h3{font-size:15px;margin-bottom:7px}
+  .promise p{font-size:13.5px;color:var(--t2);line-height:1.55}
+  .boundary{background:linear-gradient(160deg,rgba(52,211,153,.16),rgba(255,255,255,.04));border-color:rgba(52,211,153,.3);border-radius:22px;padding:26px}
+  .boundary-label{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#9BEBC8;margin-bottom:12px}
+  .boundary p{font-size:14px;color:var(--t2);line-height:1.6}
+  .boundary-note{font-size:12.5px!important;color:var(--t3)!important;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
+
+  /* roadmap */
+  .road-list{border-radius:var(--r);padding:30px 30px 6px 34px;display:grid;gap:0}
+  .road-item{display:grid;grid-template-columns:1fr auto;gap:20px;padding:0 0 26px 28px;position:relative;border-left:1px solid rgba(255,255,255,.14);margin-left:2px}
+  .road-dot{position:absolute;left:-8px;top:4px;width:15px;height:15px;border-radius:50%;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.3)}
+  .road-item.done .road-dot{background:var(--emerald);border-color:var(--emerald);box-shadow:0 0 16px rgba(52,211,153,.8)}
+  .road-item.now .road-dot{background:#0B1B2B;border-color:var(--emerald);box-shadow:0 0 0 5px rgba(52,211,153,.18),0 0 16px rgba(52,211,153,.6)}
+  .road-item h3{font-size:17px;margin-bottom:4px}
+  .road-item p{font-size:14px;color:var(--t2)}
+  .road-state{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);white-space:nowrap;padding-top:3px}
+  .road-item.done .road-state{color:#7FE3B8}
+  .road-item.now .road-state{color:#FBBF24}
+  .not-building{margin-top:22px;border-radius:var(--r);padding:24px}
+  .nb-label{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--t3);margin-bottom:14px}
+  .not-building ul{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
+  .not-building li{font-size:14px;color:var(--t2);padding-left:18px;position:relative}
+  .not-building li::before{content:"";position:absolute;left:0;top:10px;width:8px;height:2px;background:rgba(255,255,255,.4)}
+
+  /* waitlist */
+  .waitlist-grid{display:grid;grid-template-columns:1fr .85fr;gap:56px;align-items:center}
+  .waitlist-sec h2{max-width:14em}
+  .card-form{border-radius:26px;padding:28px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:13px;font-weight:600;margin-bottom:7px;color:var(--t1)}
+  .field .opt{font-weight:400;color:var(--t3);font-size:12px}
+  .field input,.field select{width:100%;padding:13px 15px;border:1px solid rgba(255,255,255,.18);border-radius:14px;font-size:15px;font-family:inherit;background:rgba(255,255,255,.07);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+  .field input::placeholder{color:rgba(214,230,240,.45)}
+  .field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C6D8E6' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center;padding-right:38px}
+  .field select option{background:#0A1A29;color:#fff}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--emerald);box-shadow:0 0 0 4px rgba(52,211,153,.16),inset 0 1px 0 rgba(255,255,255,.2)}
+  .card-form .form-status{color:#9BEBC8}
+  .card-form .form-status.error{color:#FFB4A8}
+  .form-note{font-size:12.5px;color:var(--t3);line-height:1.5}
+  .form-note.center{text-align:center;margin-top:12px}
+
+  /* faq */
+  .faq-list{display:grid;gap:10px;max-width:820px}
+  .faq-list details{border-radius:16px;padding:0 20px}
+  .faq-list summary{cursor:pointer;font-family:var(--font-d);font-weight:700;font-size:16px;padding:18px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--t1)}
+  .faq-list summary::-webkit-details-marker{display:none}
+  .faq-list summary::after{content:"+";font-size:22px;color:#7FE3B8;font-weight:400;line-height:1}
+  .faq-list details[open] summary::after{content:"–"}
+  .faq-list details p{font-size:14.5px;color:var(--t2);padding:0 0 20px;max-width:60em;line-height:1.6}
+
+  /* footer */
+  .foot{padding:54px 0 74px;border-top:1px solid rgba(255,255,255,.1);background:rgba(4,11,19,.45);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+  .foot-grid{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.09)}
+  .foot-tag{font-size:13.5px;margin-top:12px;color:var(--t3)}
+  .foot-links{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+  .foot-links a{font-size:14px;color:var(--t2)}
+  .foot-links a:hover{color:#fff}
+  .foot-legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;font-size:12.5px;color:var(--t3)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+  /* responsive */
+  @media (max-width:1024px){
+    .hero-grid,.tracker-grid,.privacy-grid,.waitlist-grid{grid-template-columns:1fr;gap:44px}
+    .hero-art{justify-content:center;margin-top:8px}
+    .loop-grid{grid-template-columns:1fr 1fr}
+    .track-grid{grid-template-columns:1fr 1fr}
+    .learn-formats{grid-template-columns:1fr 1fr}
+    .try-scenario{grid-template-columns:1fr}
+    .scenario-right{border-left:0;border-top:1px solid rgba(255,255,255,.12)}
+    .nav-links{display:none}
+    .nav-cta{margin-left:auto}
+    .nav-burger{display:block}
+    .mobile-menu[hidden]{display:none}
+    .mobile-menu:not([hidden]){display:flex}
+  }
+  @media (max-width:640px){
+    section{padding:64px 0}
+    .wrap{padding:0 18px}
+    .hero{padding:52px 0 64px}
+    .nav-cta{display:none}
+    h1{font-size:34px}
+    .lede{font-size:16.5px}
+    .loop-grid,.track-grid,.learn-formats,.promise-grid,.not-building ul{grid-template-columns:1fr}
+    .waitlist.inline{grid-template-columns:1fr}
+    .waitlist.inline .btn{width:100%}
+    .hero-facts{font-size:12.5px;gap:8px 18px}
+    .bridge-row{grid-template-columns:1fr;gap:6px;padding:16px 18px}
+    .bridge-head{display:none}
+    .bridge-row span:last-child{padding-left:20px}
+    .scenario-left,.scenario-right{padding:24px 20px}
+    .demo-row output{font-size:15px}
+    .phone{width:300px}
+    .strip-inner{border-radius:24px;padding:16px 18px;gap:14px}
+    .road-list{padding:24px 20px 4px 22px}
+    .foot-legal{flex-direction:column;gap:6px}
+    .card-form{padding:22px}
+  }
+
+/* ---------- app ---------- */
+  /* EarnMap app shell - glass, mobile-first */
+  body{
+    background:
+      radial-gradient(1100px 620px at 12% -8%, rgba(16,185,129,.20), transparent 62%),
+      radial-gradient(900px 540px at 92% 6%, rgba(34,211,238,.13), transparent 58%),
+      radial-gradient(800px 600px at 50% 108%, rgba(52,211,153,.12), transparent 60%),
+      linear-gradient(180deg,#06111D 0%,#050D17 42%,#04101A 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+  }
+  body::after{opacity:.55}
+
+  /* ---------- shell ---------- */
+  .topbar{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,rgba(5,13,23,.92),rgba(5,13,23,.62) 70%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}
+  .topbar-inner{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 18px}
+  .brand{display:flex;align-items:center;gap:9px;font-family:var(--font-d);font-weight:800;font-size:17px;color:var(--t1);letter-spacing:-.02em}
+  .brand svg{width:26px;height:26px;flex:0 0 auto}
+  .spacer{flex:1}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--t3);border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .chip .dot{width:6px;height:6px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 3px rgba(52,211,153,.18)}
+  .icon-btn{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--t2);cursor:pointer}
+  .icon-btn:hover{background:rgba(255,255,255,.11);color:var(--t1)}
+
+  .shell{max-width:640px;margin:0 auto;padding:18px 18px 132px}
+  @media(min-width:900px){.shell{max-width:720px;padding-bottom:150px}}
+
+  /* ---------- type ---------- */
+  .screen-title{font-size:26px;margin-bottom:2px}
+  .screen-sub{color:var(--t3);font-size:13.5px;margin-bottom:16px}
+  .h3{font-family:var(--font-d);font-weight:700;font-size:15px;color:var(--t1);letter-spacing:-.01em}
+  .muted{color:var(--t3);font-size:13px}
+  .mono{font-variant-numeric:tabular-nums}
+
+  /* ---------- cards ---------- */
+  .card{border-radius:22px;padding:18px;border:1px solid var(--edge);background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--shadow),var(--hi);position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(150deg,rgba(255,255,255,.10),transparent 42%)}
+  .card>*{position:relative}
+  .card+.card{margin-top:14px}
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .card-head .h3{font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--t3)}
+  .stack{display:flex;flex-direction:column;gap:14px}
+  .row{display:flex;align-items:center;gap:12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+  /* ---------- stats ---------- */
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .stat{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:11px 12px}
+  .stat .k{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);font-weight:700}
+  .stat .v{font-family:var(--font-d);font-weight:800;font-size:19px;color:var(--t1);letter-spacing:-.02em;margin-top:2px}
+  .stat .v.small{font-size:16px}
+  .stat .sub{font-size:11.5px;color:var(--t3)}
+  .big-amount{font-family:var(--font-d);font-weight:800;font-size:34px;letter-spacing:-.03em;color:var(--t1);line-height:1.05}
+  .big-label{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);font-weight:700}
+
+  /* ---------- buttons ---------- */
+  .actions{display:flex;gap:10px;flex-wrap:wrap}
+  .btn-block{width:100%}
+  .btn-soft{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:var(--t1);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .btn-soft:hover{background:rgba(255,255,255,.13)}
+  .btn-danger{border:1px solid rgba(255,140,120,.4);background:rgba(255,120,100,.14);color:#FFD9D1}
+  .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+  .link-btn{background:none;border:0;color:var(--emerald);font:inherit;font-weight:600;cursor:pointer;padding:0}
+  .link-btn:hover{text-decoration:underline}
+
+  /* ---------- progress ---------- */
+  .bar{height:9px;border-radius:999px;background:rgba(255,255,255,.10);overflow:hidden;position:relative}
+  .bar>i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#34D399,#0FA36B);box-shadow:0 0 18px rgba(52,211,153,.45);transition:width .35s ease}
+  .bar.lg{height:12px}
+  .split-bar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.09)}
+  .split-bar i{display:block;height:100%}
+  .split-bar .s1{background:linear-gradient(90deg,#34D399,#0FA36B)}
+  .split-bar .s2{background:linear-gradient(90deg,#67E8F9,#22B8CF)}
+  .split-bar .s3{background:rgba(255,255,255,.22)}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:9px;font-size:11.5px;color:var(--t3)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:8px;height:8px;border-radius:3px;display:inline-block}
+
+  /* ---------- lists ---------- */
+  .list{display:flex;flex-direction:column;gap:9px}
+  .item{display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:16px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);text-align:left;width:100%;color:inherit;font:inherit;cursor:pointer}
+  .item:hover{background:rgba(255,255,255,.085);border-color:rgba(255,255,255,.17)}
+  .item .grow{flex:1;min-width:0}
+  .item .t{font-weight:600;color:var(--t1);font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item .s{font-size:12px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item .amt{font-family:var(--font-d);font-weight:700;font-size:15px;color:var(--t1);text-align:right;white-space:nowrap}
+  .item .amt small{display:block;font-family:var(--font-b);font-weight:500;font-size:11.5px;color:var(--t3)}
+  .item .ico{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.22);color:var(--mint);flex:0 0 auto;font-size:15px}
+  .tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:6px;background:rgba(255,255,255,.08);color:var(--t3)}
+  .tag.ok{background:rgba(52,211,153,.16);color:var(--mint)}
+  .tag.warn{background:rgba(255,190,90,.16);color:#FFD9A3}
+
+  /* ---------- forms ---------- */
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field label{font-size:12px;font-weight:600;color:var(--t3);letter-spacing:.02em}
+  .field input,.field select,.field textarea{
+    width:100%;font:inherit;font-size:16px;color:var(--t1);background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.16);border-radius:13px;padding:12px 13px;outline:none;
+    -webkit-appearance:none;appearance:none;
+  }
+  .field select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A7C0D2' stroke-width='2.4'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 12px center;padding-right:38px}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(52,211,153,.65);box-shadow:0 0 0 3px rgba(52,211,153,.16)}
+  .field input::placeholder,.field textarea::placeholder{color:rgba(206,222,235,.42)}
+  .field .hint{font-size:11.5px;color:var(--t3)}
+  .field.err input{border-color:rgba(255,140,120,.7);box-shadow:0 0 0 3px rgba(255,120,100,.14)}
+  .rupee{position:relative}
+  .rupee input{padding-left:34px}
+  .rupee::before{content:"\20B9";position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--t3);font-size:16px;pointer-events:none}
+  .form-grid{display:flex;flex-direction:column;gap:13px}
+  .calc{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;border-radius:13px;background:rgba(52,211,153,.10);border:1px solid rgba(52,211,153,.22);font-size:13.5px;color:var(--t2)}
+  .calc b{font-family:var(--font-d);font-size:16px;color:var(--t1)}
+  .calc.amber{background:rgba(255,190,90,.10);border-color:rgba(255,190,90,.26)}
+  .seg{display:flex;gap:6px;padding:4px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+  .seg button{flex:1;border:0;background:transparent;color:var(--t3);font:inherit;font-weight:600;font-size:13px;padding:8px;border-radius:10px;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:rgba(52,211,153,.9);color:#03251A}
+
+  /* ---------- sheets ---------- */
+  .sheet-back{position:fixed;inset:0;z-index:60;background:rgba(3,8,14,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;padding:0}
+  @media(min-width:720px){.sheet-back{align-items:center;padding:24px}}
+  .sheet{width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;border:1px solid var(--edge);border-bottom:0;background:linear-gradient(170deg,rgba(20,38,56,.97),rgba(9,22,35,.98));box-shadow:0 -20px 60px rgba(0,0,0,.6);padding:20px 20px calc(22px + env(safe-area-inset-bottom))}
+  @media(min-width:720px){.sheet{border-radius:26px;border-bottom:1px solid var(--edge)}}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+  .sheet-head h2{font-size:19px}
+  .sheet .btn{margin-top:6px}
+
+  /* ---------- learn ---------- */
+  .track-card{cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+  .track-card .ring{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-d);font-weight:800;font-size:13px;color:var(--mint);background:radial-gradient(circle at 30% 30%,rgba(52,211,153,.30),rgba(52,211,153,.06));border:1px solid rgba(52,211,153,.35);flex:0 0 auto}
+  .lesson-body{font-size:16px;line-height:1.72;color:var(--t2)}
+  .lesson-body p{margin:0 0 14px}
+  .lesson-body h3{font-size:17px;margin:22px 0 8px}
+  .takeaway{border-left:3px solid var(--emerald);padding:2px 0 2px 14px;color:var(--t1);font-size:15px;margin:18px 0}
+  .example{border-radius:16px;padding:14px;background:rgba(103,232,249,.08);border:1px solid rgba(103,232,249,.22);font-size:14px;color:var(--t2);margin:16px 0}
+  .example b{color:var(--t1)}
+  .done-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#03251A;background:linear-gradient(180deg,#3FE0A6,#0FA36B);padding:5px 11px;border-radius:999px}
+
+  /* ---------- chart ---------- */
+  .chart{display:flex;align-items:flex-end;gap:8px;height:110px;padding-top:6px}
+  .chart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%}
+  .chart .col i{display:block;width:100%;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#3FE0A6,rgba(15,163,107,.55));min-height:3px;box-shadow:0 0 16px rgba(52,211,153,.28)}
+  .chart .col span{font-size:10px;color:var(--t3)}
+
+  /* ---------- misc ---------- */
+  .empty{text-align:center;padding:22px 10px}
+  .empty .em{font-size:24px;margin-bottom:8px}
+  .empty p{font-size:13.5px;color:var(--t3);max-width:34ch;margin:0 auto 14px}
+  .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(10px);z-index:80;background:rgba(6,20,32,.96);border:1px solid rgba(52,211,153,.4);color:var(--t1);font-size:13.5px;font-weight:600;padding:11px 16px;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;max-width:88vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .back-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--t3);background:none;border:0;font:inherit;cursor:pointer;padding:0;margin-bottom:12px}
+  .back-link:hover{color:var(--t1)}
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
+  .tabbar-inner{pointer-events:auto;display:flex;gap:4px;width:100%;max-width:560px;padding:6px;border-radius:22px;border:1px solid var(--edge);background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.04)),rgba(7,19,32,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--shadow),var(--hi)}
+  .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:16px;border:0;background:transparent;color:var(--t3);font:inherit;font-size:11px;font-weight:600;cursor:pointer;transition:background .18s ease,color .18s ease}
+  .tab svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .tab[aria-current="page"]{color:#03251A;background:linear-gradient(180deg,#3FE0A6,#0FA36B);box-shadow:0 10px 24px -10px rgba(16,185,129,.85),inset 0 1px 0 rgba(255,255,255,.5)}
+  .tab:hover:not([aria-current="page"]){color:var(--t1);background:rgba(255,255,255,.06)}
+</style>
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./" aria-label="EarnMap home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#0B2540"/>
+        <path d="M8 21.5c3.2 0 3.2-6 6.4-6s3.2 6 6.4 6 3.2-3 3.2-3" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <circle cx="8" cy="21.5" r="2.2" fill="#10B981"/>
+        <circle cx="24" cy="18.5" r="2.2" fill="#7FE3B4"/>
+      </svg>EarnMap</a>
+    <span class="spacer"></span>
+    <span class="chip"><span class="dot"></span>On this device</span>
+    <button class="icon-btn" data-action="settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M4.6 12H2.2M21.8 12h-2.4M6.7 6.7 5 5M19 19l-1.7-1.7M17.3 6.7 19 5M5 19l1.7-1.7"/></svg>
+    </button>
+  </div>
+</header>
+<main class="shell" id="view"></main>
+<div id="tabbar-slot"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+  /* EarnMap learning content - six tracks, twelve lessons (blueprint section 6A/6B) */
+  window.EARNMAP_TRACKS = [
+    {
+      id: "money-basics",
+      name: "Money basics",
+      blurb: "Income, needs vs wants, budgeting and goals.",
+      lessons: [
+        {
+          id: "irregular-income",
+          title: "Income that doesn't arrive on the 1st",
+          mins: 3,
+          body: [
+            "Most money advice assumes a salary: a fixed amount, same date, every month. If you tutor, freelance, resell or help in a family business, your income arrives in lumps and some months are empty.",
+            "A monthly budget fails you because it starts from a number you don't have yet. Start from the payment instead. Every time money lands, plan that specific amount before it becomes spending.",
+            "Two habits make this work. First, record the payment the day you get it, not at month end, because memory tidies numbers up. Second, keep a small buffer for the costs of earning, so a travel fare doesn't eat into money you already promised to a goal.",
+            "Over a few weeks you will also see your real average. Three months of records beat any guess about what you earn."
+          ],
+          takeaway: "Plan each payment when it arrives, not the month in advance.",
+          example: "Aarav tutors twice in November: \u20b9600 and \u20b9400. A monthly budget of \u20b9500 would have been wrong both times. Planning each payment separately, he saved \u20b9400 and still covered his travel."
+        },
+        {
+          id: "needs-wants",
+          title: "Needs, wants, and the three-question test",
+          mins: 3,
+          body: [
+            "A need keeps your work, health, studies or home running. A want makes life better but can wait a week without damage. Most arguments about money are really arguments about which is which.",
+            "Before spending, ask three questions. Would I still buy this if it cost twice as much? Would I buy it if nobody saw me use it? Can I name what I am giving up for it? If two answers make you uncomfortable, it is a want, and wants are fine once they are planned.",
+            "The point is not to refuse wants. It is to stop a want from quietly consuming money you had already assigned to something you said mattered more."
+          ],
+          takeaway: "Wants are allowed; unplanned wants are what break a plan.",
+          example: "Sneakers at \u20b92,400 from tutoring money: if the laptop fund loses \u20b92,400 and the goal date slips by three weeks, that is a planned choice, not a surprise."
+        }
+      ]
+    },
+    {
+      id: "banking-basics",
+      name: "Banking basics",
+      blurb: "Accounts, statements, minimum balance and charges.",
+      lessons: [
+        {
+          id: "bank-statement",
+          title: "What your statement is telling you",
+          mins: 3,
+          body: [
+            "A bank statement is a list of credits (money in), debits (money out) and the balance after each. The balance column alone tells you nothing about why it moved.",
+            "Read it in this order: which credits came from your work, which debits repeat every month, and which debits you cannot explain. Repeating debits are your real commitments; unexplained debits are usually charges or subscriptions you forgot.",
+            "Banks must show charges separately, so service charges, SMS fees and minimum balance penalties appear as their own lines. If a line is unclear, the bank's own app or passbook shows the description, and customer care can explain a specific entry without asking for your PIN or OTP."
+          ],
+          takeaway: "Repeating debits are commitments; unexplained debits are money leaking.",
+          example: "\u20b919 a month for SMS alerts looks like nothing until you notice it has been running for two years: \u20b9456 that never bought anything."
+        },
+        {
+          id: "minimum-balance",
+          title: "Minimum balance and quiet charges",
+          mins: 3,
+          body: [
+            "Many savings accounts require a minimum average balance. Fall below it and the bank deducts a penalty, usually \u20b9100 to \u20b9600 depending on the account type and city.",
+            "If your balance swings because you move money into savings or pay for materials, check what your account actually requires. Some accounts, including many salary and student variants, have no requirement at all.",
+            "The penalty is not the only cost. Repeated penalties can affect how the bank treats your account later. If your balance is genuinely hard to maintain, ask the bank to move you to a variant that fits how you actually use money."
+          ],
+          takeaway: "Know your account's minimum, or the bank will charge you for not knowing.",
+          example: "A \u20b9350 penalty on a \u20b912,000 tutoring month is more than a week of travel to the classes that earned it."
+        }
+      ]
+    },
+    {
+      id: "digital-payments",
+      name: "Digital payments",
+      blurb: "UPI, confirmations, references, pending and refunds.",
+      lessons: [
+        {
+          id: "upi-completes",
+          title: "How a UPI payment actually completes",
+          mins: 3,
+          body: [
+            "When you pay by UPI, your app sends a request to your bank, your bank debits you, and the money moves through the network to the receiver's bank. The screen you see is a status report, not the transfer itself.",
+            "That is why three states exist. Success means the receiver's bank accepted the credit. Pending means the request is still in the system and money may be held. Failed means no money should move.",
+            "A screenshot is not proof of payment; the transaction reference is. Every completed payment has a 12-digit reference you can give to a bank or support desk. If money left your account but the receiver says it never arrived, the reference is what lets anyone trace it."
+          ],
+          takeaway: "The transaction reference, not the screenshot, is what proves a payment.",
+          example: "A client claims \u20b9800 never arrived. With the 12-digit reference from your app, your bank can see the credit in the client's bank within minutes."
+        },
+        {
+          id: "pending-refunds",
+          title: "Pending, failed and refunds",
+          mins: 4,
+          body: [
+            "Pending is the state that confuses people. Money can leave your account while the payment is still unresolved. Do not pay again immediately; a second payment can turn one problem into two.",
+            "Failed payments should reverse automatically, usually within a few working days. If the debit stays beyond that, raise it with your bank using the reference number.",
+            "Refunds follow the original payment route. A UPI refund goes back to the account that paid, not to a different account, no matter who asks. Anyone who tells you otherwise, or asks you to accept a refund by scanning a code, is describing a scam, not a refund."
+          ],
+          takeaway: "Wait for the reference status to settle before paying again.",
+          example: "\u20b91,200 shows pending after a failed checkout. Paying the shop again means \u20b92,400 is out until the first one reverses; checking the reference first costs nothing."
+        }
+      ]
+    },
+    {
+      id: "digital-safety",
+      name: "Digital safety",
+      blurb: "OTP privacy, fake support, suspicious links.",
+      lessons: [
+        {
+          id: "otp-privacy",
+          title: "Nobody legitimate asks for your OTP",
+          mins: 3,
+          body: [
+            "An OTP is the last lock on your money. Anyone who has it can usually complete a payment or a login as you. No bank, wallet, delivery agent or government office needs you to read it out.",
+            "Scams work by manufacturing urgency: a failed delivery, a blocked account, a refund waiting, a family emergency. The urgency exists to stop you from checking.",
+            "Two rules cover almost everything. Never share an OTP, PIN or CVV with anyone who contacts you, whatever identity they claim. And if a call feels pressing, hang up and reach the organisation through its own app or the number on your card."
+          ],
+          takeaway: "An OTP is for you to type, never to say aloud.",
+          example: "A caller says a \u20b92,000 refund is blocked and needs the code just sent to your phone. The code is the refund: reading it out transfers money out, not in."
+        },
+        {
+          id: "fake-support",
+          title: "Spotting a fake support contact",
+          mins: 3,
+          body: [
+            "Fake support is the most common way students lose money, because it arrives through channels that look official: a number saved as the bank's name, a social media account with the right logo, a search result at the top.",
+            "Real support never asks you to install a screen-sharing app, never asks you to move money to a \"safe account\", and never contacts you first to warn about a problem you cannot see in your own app.",
+            "The test is direction. You contact them, through the app or the number printed on your card, and the conversation starts there. If they contacted you, treat it as unverified even when the details they quote are correct; those details come from leaked data."
+          ],
+          takeaway: "You start the conversation, or it isn't support.",
+          example: "A \"bank officer\" knows your last transaction and asks you to install a remote-access app to reverse a charge. Knowing the amount proves nothing; the app hands over your screen."
+        }
+      ]
+    },
+    {
+      id: "borrowing-credit",
+      name: "Borrowing and credit",
+      blurb: "Principal, interest, EMI, fees and credit scores.",
+      lessons: [
+        {
+          id: "emi-anatomy",
+          title: "Principal, interest and what an EMI hides",
+          mins: 4,
+          body: [
+            "An EMI is one number, which is exactly why it is easy to accept. It combines principal (what you borrowed), interest (what the lender charges for time) and often fees that never appear in the EMI at all.",
+            "To judge a loan, ask for the total repayment: EMI \u00d7 number of months, plus processing fees and any insurance bundled in. Compare that total to the amount you actually receive.",
+            "Interest is charged on the outstanding balance, so longer tenures feel cheaper monthly and cost much more overall. A lower EMI is a longer commitment, not a discount."
+          ],
+          takeaway: "Compare the total you repay, never the monthly figure.",
+          example: "\u20b930,000 over 12 months at \u20b92,900 per month is \u20b934,800 repaid, plus a \u20b9600 processing fee: \u20b95,400 to borrow for a year."
+        },
+        {
+          id: "credit-cost",
+          title: "Why borrowing for a phone costs more than the phone",
+          mins: 3,
+          body: [
+            "Consumer credit on gadgets is priced high because the lender takes real risk and the item loses value fast. A phone bought on 24-month EMI often costs 15 to 25 percent more than its cash price.",
+            "There is a second cost: the monthly commitment reduces what you can save and what you can absorb if income drops. For irregular earners, a fixed EMI on a falling month is where borrowing turns painful.",
+            "Borrowing is a tool with a price. Knowing the price in rupees, and checking it against what else that money could do, is the whole skill. Understanding it is not the same as being encouraged to do it."
+          ],
+          takeaway: "A fixed EMI on an irregular income is the real risk, not the interest rate.",
+          example: "\u20b918,000 phone on 24-month EMI at \u20b9900: \u20b921,600 total. Two empty tutoring months means \u20b91,800 to find from somewhere else."
+        }
+      ]
+    },
+    {
+      id: "planning-ahead",
+      name: "Planning ahead",
+      blurb: "Inflation, records and long-term choices.",
+      lessons: [
+        {
+          id: "inflation",
+          title: "Inflation, in rupees you recognise",
+          mins: 3,
+          body: [
+            "Inflation means the same basket of things costs more next year. At 6 percent, something costing \u20b9100 today costs about \u20b9106 next year and \u20b9179 in ten years.",
+            "For a savings goal, this matters twice. The target should account for prices at the time you spend, not today. And money sitting idle loses buying power quietly, which is why goals with long horizons need a plan beyond a piggy bank.",
+            "You do not need to predict anything. Add a rough inflation line to long goals and keep short goals in cash where they are safe and available."
+          ],
+          takeaway: "Set goal targets at tomorrow's price, not today's.",
+          example: "A \u20b960,000 laptop today is about \u20b964,000 in a year at 6 percent. Saving \u20b960,000 over twelve months leaves you short at exactly the wrong moment."
+        },
+        {
+          id: "records",
+          title: "Records that answer questions later",
+          mins: 3,
+          body: [
+            "A record is only useful if it answers a question you will actually ask: how much did I earn this month, what did this work cost me, how much have I saved toward the goal, what did I spend on travel.",
+            "Four fields cover most of it: amount, date, source or category, and a short note. Anything more becomes a chore and stops getting done.",
+            "Keep records where you will see them, not in three places. And keep them separate from money: a record of a payment is not the payment, and a plan is not a promise you have to punish yourself for missing. The next entry is what matters."
+          ],
+          takeaway: "Four fields, kept in one place, beat a perfect system you abandon.",
+          example: "\u20b9600, 18 Dec, Tutoring, \"two hours, auto fare \u20b980\" answers the month-end question without reconstructing anything from memory."
+        }
+      ]
+    }
+  ];
+</script>
+<script>
+  /* EarnMap app - state, storage, derived values */
+  (function () {
+    var KEY = "earnmap.v1";
+    var TRACKS = window.EARNMAP_TRACKS || [];
+
+    var state = null;
+
+    function blank() {
+      return {
+        v: 1,
+        payments: [],
+        expenses: [],
+        goals: [],
+        split: { savings: 40, spending: 60 },
+        lessons: {},
+        createdAt: new Date().toISOString()
+      };
+    }
+
+    function load() {
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (!raw) return blank();
+        var s = JSON.parse(raw);
+        var b = blank();
+        return {
+          v: 1,
+          payments: Array.isArray(s.payments) ? s.payments : b.payments,
+          expenses: Array.isArray(s.expenses) ? s.expenses : b.expenses,
+          goals: Array.isArray(s.goals) ? s.goals : b.goals,
+          split: s.split && typeof s.split.savings === "number" ? s.split : b.split,
+          lessons: s.lessons && typeof s.lessons === "object" ? s.lessons : {},
+          createdAt: s.createdAt || b.createdAt
+        };
+      } catch (e) {
+        return blank();
+      }
+    }
+
+    function save() {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(state));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    /* ---------- helpers ---------- */
+    function inr(n) {
+      var v = Math.round(Number(n) || 0);
+      var neg = v < 0;
+      var s = String(Math.abs(v));
+      var last3 = s.slice(-3), rest = s.slice(0, -3);
+      if (rest) rest = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ",");
+      return (neg ? "\u2212\u20b9" : "\u20b9") + rest + last3;
+    }
+    function num(v) {
+      var n = parseFloat(String(v).replace(/[^0-9.\-]/g, ""));
+      return isFinite(n) ? n : 0;
+    }
+    function uid() {
+      return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    }
+    function todayISO() {
+      var d = new Date();
+      return iso(d);
+    }
+    function iso(d) {
+      var m = d.getMonth() + 1, day = d.getDate();
+      return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+    }
+    function parseISO(s) {
+      var p = String(s || "").split("-");
+      if (p.length !== 3) return new Date();
+      return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    }
+    var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    var DAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    function prettyDate(s) {
+      var d = parseISO(s);
+      return d.getDate() + " " + MON[d.getMonth()];
+    }
+    function longDate(d) {
+      return DAY[d.getDay()] + ", " + d.getDate() + " " + MON[d.getMonth()];
+    }
+    function startOfWeek(d) {
+      var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      var wd = (x.getDay() + 6) % 7; /* Monday = 0 */
+      x.setDate(x.getDate() - wd);
+      return x;
+    }
+    function daysBetween(a, b) {
+      return Math.round((b - a) / 86400000);
+    }
+
+    /* ---------- derived ---------- */
+    function net(p) {
+      return Math.max(0, num(p.amount) - num(p.workCost));
+    }
+    function totals() {
+      var t = { earned: 0, cost: 0, net: 0, savings: 0, spending: 0, available: 0, count: 0 };
+      state.payments.forEach(function (p) {
+        t.earned += num(p.amount);
+        t.cost += num(p.workCost);
+        t.net += net(p);
+        t.savings += num(p.savings);
+        t.spending += num(p.spending);
+        t.available += Math.max(0, net(p) - num(p.savings) - num(p.spending));
+        t.count++;
+      });
+      state.expenses.forEach(function (e) { t.spending += 0; t.expenses = (t.expenses || 0) + num(e.amount); });
+      return t;
+    }
+    function goalSaved(id) {
+      return state.payments.reduce(function (sum, p) {
+        return p.goalId === id ? sum + num(p.savings) : sum;
+      }, 0);
+    }
+    function unassignedSavings() {
+      return state.payments.reduce(function (sum, p) {
+        return (!p.goalId && num(p.savings) > 0) ? sum + num(p.savings) : sum;
+      }, 0);
+    }
+    function expensesTotal() {
+      return state.expenses.reduce(function (s, e) { return s + num(e.amount); }, 0);
+    }
+    function weekSlice(start) {
+      var end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 7);
+      var sISO = iso(start), eISO = iso(end);
+      var out = { earned: 0, cost: 0, net: 0, savings: 0, spending: 0, payments: 0, expenses: 0 };
+      state.payments.forEach(function (p) {
+        if (p.date >= sISO && p.date < eISO) {
+          out.earned += num(p.amount);
+          out.cost += num(p.workCost);
+          out.net += net(p);
+          out.savings += num(p.savings);
+          out.spending += num(p.spending);
+          out.payments++;
+        }
+      });
+      state.expenses.forEach(function (e) {
+        if (e.date >= sISO && e.date < eISO) out.expenses += num(e.amount);
+      });
+      return out;
+    }
+    function lastWeeks(n) {
+      var start = startOfWeek(new Date());
+      var out = [];
+      for (var i = n - 1; i >= 0; i--) {
+        var s = new Date(start.getFullYear(), start.getMonth(), start.getDate() - i * 7);
+        out.push({ start: s, data: weekSlice(s) });
+      }
+      return out;
+    }
+
+    /* ---------- lessons ---------- */
+    function allLessons() {
+      var out = [];
+      TRACKS.forEach(function (t) {
+        t.lessons.forEach(function (l) { out.push({ track: t, lesson: l, key: t.id + "/" + l.id }); });
+      });
+      return out;
+    }
+    function lessonDone(key) {
+      return !!state.lessons[key];
+    }
+    function doneCount() {
+      return allLessons().filter(function (x) { return lessonDone(x.key); }).length;
+    }
+    function trackDone(track) {
+      return track.lessons.filter(function (l) { return lessonDone(track.id + "/" + l.id); }).length;
+    }
+    function nextLesson() {
+      var all = allLessons();
+      for (var i = 0; i < all.length; i++) if (!lessonDone(all[i].key)) return all[i];
+      return null;
+    }
+
+    /* ---------- mutations ---------- */
+    function addPayment(p) {
+      var rec = {
+        id: uid(),
+        amount: num(p.amount),
+        source: p.source || "Other",
+        date: p.date || todayISO(),
+        note: p.note || "",
+        workCost: num(p.workCost),
+        savings: num(p.savings),
+        spending: num(p.spending),
+        goalId: p.goalId || ""
+      };
+      state.payments.unshift(rec);
+      save();
+      return rec;
+    }
+    function updatePayment(id, patch) {
+      var p = state.payments.filter(function (x) { return x.id === id; })[0];
+      if (!p) return null;
+      Object.keys(patch).forEach(function (k) {
+        p[k] = k === "amount" || k === "workCost" || k === "savings" || k === "spending" ? num(patch[k]) : patch[k];
+      });
+      save();
+      return p;
+    }
+    function removePayment(id) {
+      state.payments = state.payments.filter(function (x) { return x.id !== id; });
+      save();
+    }
+    function addExpense(e) {
+      state.expenses.unshift({ id: uid(), amount: num(e.amount), category: e.category || "Other", date: e.date || todayISO(), note: e.note || "" });
+      save();
+    }
+    function removeExpense(id) {
+      state.expenses = state.expenses.filter(function (x) { return x.id !== id; });
+      save();
+    }
+    function addGoal(g) {
+      var rec = { id: uid(), name: g.name || "Goal", target: num(g.target), date: g.date || "" };
+      state.goals.push(rec);
+      save();
+      return rec;
+    }
+    function updateGoal(id, patch) {
+      var g = state.goals.filter(function (x) { return x.id === id; })[0];
+      if (!g) return null;
+      Object.keys(patch).forEach(function (k) { g[k] = k === "target" ? num(patch[k]) : patch[k]; });
+      save();
+      return g;
+    }
+    function removeGoal(id) {
+      state.goals = state.goals.filter(function (x) { return x.id !== id; });
+      state.payments.forEach(function (p) { if (p.goalId === id) p.goalId = ""; });
+      save();
+    }
+    function setSplit(savingsPct) {
+      var s = Math.max(0, Math.min(100, Math.round(savingsPct)));
+      state.split = { savings: s, spending: 100 - s };
+      save();
+    }
+    function toggleLesson(key) {
+      if (state.lessons[key]) delete state.lessons[key];
+      else state.lessons[key] = new Date().toISOString();
+      save();
+    }
+    function resetAll() {
+      state = blank();
+      save();
+    }
+    function seedExample() {
+      var g = addGoal({ name: "Laptop fund", target: 60000, date: iso(new Date(Date.now() + 120 * 86400000)) });
+      addPayment({ amount: 600, source: "Tutoring", date: todayISO(), note: "Two hours, class 9 maths", workCost: 80, savings: 208, spending: 312, goalId: g.id });
+      addPayment({ amount: 2500, source: "Freelance work", date: iso(new Date(Date.now() - 4 * 86400000)), note: "Poster set for a bakery", workCost: 300, savings: 880, spending: 1320, goalId: g.id });
+      addPayment({ amount: 1200, source: "Reselling", date: iso(new Date(Date.now() - 9 * 86400000)), note: "Two pairs of shoes", workCost: 150, savings: 420, spending: 630, goalId: g.id });
+      addExpense({ amount: 240, category: "Travel", date: todayISO(), note: "Auto to tuition" });
+    }
+
+    window.EM = {
+      KEY: KEY,
+      TRACKS: TRACKS,
+      get state() { return state; },
+      init: function () { state = load(); },
+      save: save,
+      inr: inr, num: num, uid: uid,
+      todayISO: todayISO, iso: iso, prettyDate: prettyDate, longDate: longDate,
+      startOfWeek: startOfWeek, daysBetween: daysBetween, parseISO: parseISO,
+      net: net, totals: totals, goalSaved: goalSaved, unassignedSavings: unassignedSavings,
+      expensesTotal: expensesTotal, weekSlice: weekSlice, lastWeeks: lastWeeks,
+      allLessons: allLessons, lessonDone: lessonDone, doneCount: doneCount, trackDone: trackDone, nextLesson: nextLesson,
+      addPayment: addPayment, updatePayment: updatePayment, removePayment: removePayment,
+      addExpense: addExpense, removeExpense: removeExpense,
+      addGoal: addGoal, updateGoal: updateGoal, removeGoal: removeGoal,
+      setSplit: setSplit, toggleLesson: toggleLesson, resetAll: resetAll, seedExample: seedExample
+    };
+  })();
+</script>
+<script>
+  /* EarnMap app - shell, Today, Plan, sheets */
+  (function () {
+    var EM = window.EM;
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+    var esc = function (s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    };
+
+    var SOURCES = ["Tutoring", "Freelance work", "Reselling", "Content creation", "Family business", "Other"];
+    var EXP_CATS = ["Travel", "Materials", "Data", "Food", "Equipment", "Other"];
+
+    /* ---------- toast ---------- */
+    var toastTimer = null;
+    function toast(msg) {
+      var t = $("#toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+    }
+
+    /* ---------- sheet ---------- */
+    function openSheet(title, bodyHTML, opts) {
+      opts = opts || {};
+      var back = document.createElement("div");
+      back.className = "sheet-back";
+      back.id = "sheet-back";
+      back.innerHTML =
+        '<div class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(title) + '">' +
+          '<div class="sheet-head"><h2>' + esc(title) + '</h2>' +
+          '<button class="icon-btn" data-close="1" aria-label="Close">\u2715</button></div>' +
+          bodyHTML +
+        '</div>';
+      document.body.appendChild(back);
+      document.body.style.overflow = "hidden";
+      back.addEventListener("click", function (e) {
+        if (e.target === back || e.target.getAttribute("data-close")) closeSheet();
+      });
+      if (opts.focus) {
+        var f = back.querySelector(opts.focus);
+        if (f) setTimeout(function () { f.focus(); }, 60);
+      }
+      return back;
+    }
+    function closeSheet() {
+      var b = $("#sheet-back");
+      if (b) b.remove();
+      document.body.style.overflow = "";
+    }
+
+    /* ---------- payment sheet ---------- */
+    function paymentSheet(editId) {
+      var p = editId ? EM.state.payments.filter(function (x) { return x.id === editId; })[0] : null;
+      var goals = EM.state.goals;
+      var goalOpts = '<option value="">Keep unassigned</option>' + goals.map(function (g) {
+        return '<option value="' + esc(g.id) + '"' + (p && p.goalId === g.id ? " selected" : "") + '>' + esc(g.name) + '</option>';
+      }).join("");
+      var body =
+        '<form id="pay-form" class="form-grid" novalidate>' +
+          '<div class="field"><label for="f-amount">Payment received</label>' +
+            '<div class="rupee"><input id="f-amount" name="amount" inputmode="decimal" autocomplete="off" placeholder="600" value="' + (p ? p.amount : "") + '"></div></div>' +
+          '<div class="grid2">' +
+            '<div class="field"><label for="f-source">Source</label><select id="f-source" name="source">' +
+              SOURCES.map(function (s) { return '<option' + (p && p.source === s ? " selected" : "") + '>' + s + '</option>'; }).join("") +
+            '</select></div>' +
+            '<div class="field"><label for="f-date">Date</label><input id="f-date" name="date" type="date" value="' + (p ? p.date : EM.todayISO()) + '"></div>' +
+          '</div>' +
+          '<div class="field"><label for="f-cost">Work cost (travel, materials)</label>' +
+            '<div class="rupee"><input id="f-cost" name="workCost" inputmode="decimal" autocomplete="off" placeholder="0" value="' + (p ? p.workCost : "") + '"></div>' +
+            '<span class="hint">Deducted first. Leave empty if there was no cost.</span></div>' +
+          '<div class="calc"><span>Net from this work</span><b id="f-net">\u20b90</b></div>' +
+          '<div class="field"><label for="f-savings">Move to savings</label>' +
+            '<div class="rupee"><input id="f-savings" name="savings" inputmode="decimal" autocomplete="off" value="' + (p ? p.savings : "") + '"></div></div>' +
+          '<div class="field"><label for="f-spending">Set aside for spending</label>' +
+            '<div class="rupee"><input id="f-spending" name="spending" inputmode="decimal" autocomplete="off" value="' + (p ? p.spending : "") + '"></div></div>' +
+          '<div class="calc amber"><span>Left to allocate</span><b id="f-left">\u20b90</b></div>' +
+          (goals.length ? '<div class="field"><label for="f-goal">Savings go to</label><select id="f-goal" name="goalId">' + goalOpts + '</select></div>' : '') +
+          '<div class="field"><label for="f-note">Note (optional)</label>' +
+            '<input id="f-note" name="note" autocomplete="off" placeholder="Two hours, class 9 maths" value="' + (p ? esc(p.note) : "") + '"></div>' +
+          '<button class="btn btn-primary btn-block" type="submit">' + (p ? "Save changes" : "Add payment") + '</button>' +
+          (p ? '<button class="btn btn-danger btn-block" type="button" id="pay-del">Delete this payment</button>' : '') +
+        '</form>';
+
+      var back = openSheet(p ? "Edit payment" : "Add a payment", body, { focus: "#f-amount" });
+      var touched = !!p;
+
+      function recalc() {
+        var amount = EM.num($("#f-amount").value);
+        var cost = EM.num($("#f-cost").value);
+        var n = Math.max(0, amount - cost);
+        $("#f-net").textContent = EM.inr(n);
+        if (!touched) {
+          var s = Math.round(n * EM.state.split.savings / 100);
+          $("#f-savings").value = n ? s : "";
+          $("#f-spending").value = n ? (n - s) : "";
+        }
+        var left = n - EM.num($("#f-savings").value) - EM.num($("#f-spending").value);
+        $("#f-left").textContent = EM.inr(Math.max(0, left));
+      }
+      ["#f-amount", "#f-cost"].forEach(function (sel) { $(sel).addEventListener("input", recalc); });
+      ["#f-savings", "#f-spending"].forEach(function (sel) {
+        $(sel).addEventListener("input", function () { touched = true; recalc(); });
+      });
+      recalc();
+
+      $("#pay-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var amount = EM.num($("#f-amount").value);
+        if (!(amount > 0)) { toast("Enter the amount you received."); $("#f-amount").focus(); return; }
+        var data = {
+          amount: amount,
+          source: $("#f-source").value,
+          date: $("#f-date").value || EM.todayISO(),
+          note: $("#f-note").value.trim(),
+          workCost: EM.num($("#f-cost").value),
+          savings: EM.num($("#f-savings").value),
+          spending: EM.num($("#f-spending").value),
+          goalId: $("#f-goal") ? $("#f-goal").value : ""
+        };
+        if (data.savings + data.spending > Math.max(0, data.amount - data.workCost) + 0.5) {
+          toast("Savings and spending add up to more than the net amount.");
+          return;
+        }
+        if (p) { EM.updatePayment(p.id, data); toast("Payment updated."); }
+        else { EM.addPayment(data); toast("Payment added. Plan done for this one."); }
+        closeSheet();
+        render();
+      });
+
+      if (p) {
+        $("#pay-del").addEventListener("click", function () {
+          if (!confirm("Delete this payment? This cannot be undone.")) return;
+          EM.removePayment(p.id);
+          closeSheet();
+          toast("Payment deleted.");
+          render();
+        });
+      }
+      return back;
+    }
+
+    /* ---------- goal sheet ---------- */
+    function goalSheet(editId) {
+      var g = editId ? EM.state.goals.filter(function (x) { return x.id === editId; })[0] : null;
+      var body =
+        '<form id="goal-form" class="form-grid" novalidate>' +
+          '<div class="field"><label for="g-name">What are you saving for?</label>' +
+            '<input id="g-name" name="name" autocomplete="off" placeholder="Laptop fund" value="' + (g ? esc(g.name) : "") + '"></div>' +
+          '<div class="field"><label for="g-target">Target amount</label>' +
+            '<div class="rupee"><input id="g-target" name="target" inputmode="decimal" autocomplete="off" placeholder="60000" value="' + (g ? g.target : "") + '"></div>' +
+            '<span class="hint">Set it at the price you expect to pay, not today\u2019s price.</span></div>' +
+          '<div class="field"><label for="g-date">Target date (optional)</label>' +
+            '<input id="g-date" name="date" type="date" value="' + (g ? g.date : "") + '"></div>' +
+          '<button class="btn btn-primary btn-block" type="submit">' + (g ? "Save goal" : "Create goal") + '</button>' +
+          (g ? '<button class="btn btn-danger btn-block" type="button" id="goal-del">Delete this goal</button>' : '') +
+        '</form>';
+      openSheet(g ? "Edit goal" : "New savings goal", body, { focus: "#g-name" });
+
+      $("#goal-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = $("#g-name").value.trim();
+        var target = EM.num($("#g-target").value);
+        if (!name) { toast("Give the goal a name."); $("#g-name").focus(); return; }
+        if (!(target > 0)) { toast("Set a target amount."); $("#g-target").focus(); return; }
+        if (g) { EM.updateGoal(g.id, { name: name, target: target, date: $("#g-date").value }); toast("Goal updated."); }
+        else { EM.addGoal({ name: name, target: target, date: $("#g-date").value }); toast("Goal created."); }
+        closeSheet();
+        render();
+      });
+      if (g) {
+        $("#goal-del").addEventListener("click", function () {
+          if (!confirm("Delete this goal? Payments assigned to it stay, but lose the link.")) return;
+          EM.removeGoal(g.id);
+          closeSheet();
+          toast("Goal deleted.");
+          render();
+        });
+      }
+    }
+
+    /* ---------- expense sheet ---------- */
+    function expenseSheet() {
+      var body =
+        '<form id="exp-form" class="form-grid" novalidate>' +
+          '<div class="field"><label for="e-amount">Amount spent</label>' +
+            '<div class="rupee"><input id="e-amount" name="amount" inputmode="decimal" autocomplete="off" placeholder="240"></div></div>' +
+          '<div class="grid2">' +
+            '<div class="field"><label for="e-cat">Category</label><select id="e-cat">' +
+              EXP_CATS.map(function (c) { return "<option>" + c + "</option>"; }).join("") + '</select></div>' +
+            '<div class="field"><label for="e-date">Date</label><input id="e-date" type="date" value="' + EM.todayISO() + '"></div>' +
+          '</div>' +
+          '<div class="field"><label for="e-note">Note (optional)</label><input id="e-note" autocomplete="off" placeholder="Auto to tuition"></div>' +
+          '<button class="btn btn-primary btn-block" type="submit">Record spending</button>' +
+        '</form>';
+      openSheet("Record spending", body, { focus: "#e-amount" });
+      $("#exp-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var amount = EM.num($("#e-amount").value);
+        if (!(amount > 0)) { toast("Enter an amount."); return; }
+        EM.addExpense({ amount: amount, category: $("#e-cat").value, date: $("#e-date").value || EM.todayISO(), note: $("#e-note").value.trim() });
+        closeSheet();
+        toast("Spending recorded.");
+        render();
+      });
+    }
+
+    /* ---------- Today ---------- */
+    function todayView() {
+      var t = EM.totals();
+      var wk = EM.weekSlice(EM.startOfWeek(new Date()));
+      var goals = EM.state.goals;
+      var next = EM.nextLesson();
+      var recent = EM.state.payments.slice(0, 3);
+      var topGoal = goals.slice().sort(function (a, b) { return EM.goalSaved(b.id) - EM.goalSaved(a.id); })[0];
+
+      var h = '';
+      h += '<h1 class="screen-title">Today</h1><p class="screen-sub">' + EM.longDate(new Date()) + ' \u00b7 saved on this device only</p>';
+
+      if (!EM.state.payments.length) {
+        h += '<div class="card"><div class="empty">' +
+          '<div class="em">\u25cf</div>' +
+          '<p>Nothing recorded yet. Add the last payment you received and EarnMap will plan it: work cost, savings, spending, and one lesson that fits.</p>' +
+          '<button class="btn btn-primary btn-block" data-action="add-payment">Add a payment</button>' +
+          '<button class="btn btn-soft btn-block" data-action="seed" style="margin-top:8px">Load an example (tutoring \u20b9600)</button>' +
+          '</div></div>';
+      } else {
+        h += '<div class="card">' +
+          '<div class="card-head"><span class="h3">This week</span><span class="tag ok">' + wk.payments + ' payment' + (wk.payments === 1 ? "" : "s") + '</span></div>' +
+          '<div class="stat-row">' +
+            '<div class="stat"><div class="k">Earned</div><div class="v small">' + EM.inr(wk.earned) + '</div><div class="sub">before costs</div></div>' +
+            '<div class="stat"><div class="k">Net</div><div class="v small">' + EM.inr(wk.net) + '</div><div class="sub">after \u20b9' + Math.round(wk.cost) + ' costs</div></div>' +
+            '<div class="stat"><div class="k">Saved</div><div class="v small">' + EM.inr(wk.savings) + '</div><div class="sub">to goals</div></div>' +
+          '</div>' +
+          '<div class="actions" style="margin-top:14px">' +
+            '<button class="btn btn-primary" data-action="add-payment">Add a payment</button>' +
+            '<button class="btn btn-soft" data-action="add-expense">Record spending</button>' +
+          '</div>' +
+        '</div>';
+
+        if (t.available > 0) {
+          h += '<div class="card"><div class="row"><div class="grow" style="flex:1">' +
+            '<div class="h3">You have ' + EM.inr(t.available) + ' left to allocate</div>' +
+            '<p class="muted" style="margin-top:4px">Recorded from your entries, not a recommendation. Send it to a goal or mark it as spending.</p>' +
+            '</div></div><div class="actions" style="margin-top:12px">' +
+            '<button class="btn btn-soft btn-sm" data-action="add-goal">Open a goal</button>' +
+            '<button class="btn btn-soft btn-sm" data-action="plan">Allocate it</button></div></div>';
+        }
+      }
+
+      if (topGoal) {
+        var saved = EM.goalSaved(topGoal.id);
+        var pct = topGoal.target ? Math.min(100, Math.round(saved / topGoal.target * 100)) : 0;
+        h += '<div class="card"><div class="card-head"><span class="h3">' + esc(topGoal.name) + '</span><span class="tag">' + pct + '%</span></div>' +
+          '<div class="row" style="justify-content:space-between;align-items:baseline"><div class="big-amount">' + EM.inr(saved) + '</div>' +
+          '<div class="muted">of ' + EM.inr(topGoal.target) + (topGoal.date ? ' \u00b7 by ' + EM.prettyDate(topGoal.date) : '') + '</div></div>' +
+          '<div class="bar lg" style="margin-top:12px"><i style="width:' + pct + '%"></i></div>' +
+          '<button class="btn btn-soft btn-sm" data-action="plan" style="margin-top:14px">Open Plan</button></div>';
+      } else if (EM.state.payments.length) {
+        h += '<div class="card"><div class="h3">No savings goal yet</div>' +
+          '<p class="muted" style="margin:6px 0 12px">A goal turns your savings into progress you can see.</p>' +
+          '<button class="btn btn-soft btn-sm" data-action="add-goal">Create a goal</button></div>';
+      }
+
+      if (next) {
+        h += '<div class="card"><div class="card-head"><span class="h3">Next lesson</span><span class="tag">' + next.lesson.mins + ' min</span></div>' +
+          '<div class="row"><div class="ico">\u25b6</div><div class="grow" style="flex:1">' +
+          '<div class="t" style="font-weight:700;color:var(--t1)">' + esc(next.lesson.title) + '</div>' +
+          '<div class="s muted">' + esc(next.track.name) + '</div></div></div>' +
+          '<button class="btn btn-soft btn-sm" data-action="lesson" data-key="' + esc(next.key) + '" style="margin-top:12px">Read it</button></div>';
+      }
+
+      if (recent.length) {
+        h += '<div class="card"><div class="card-head"><span class="h3">Recent</span>' +
+          '<button class="link-btn" data-action="plan">See all</button></div><div class="list">';
+        recent.forEach(function (p) {
+          h += '<div class="item" data-action="edit-payment" data-id="' + esc(p.id) + '"><div class="ico">\u20b9</div><div class="grow">' +
+            '<div class="t">' + esc(p.source) + '</div><div class="s">' + EM.prettyDate(p.date) + (p.note ? " \u00b7 " + esc(p.note) : "") + '</div></div>' +
+            '<div class="amt">' + EM.inr(p.amount) + '<small>net ' + EM.inr(EM.net(p)) + '</small></div></div>';
+        });
+        h += '</div></div>';
+      }
+      return h;
+    }
+
+    /* ---------- Plan ---------- */
+    function planView() {
+      var t = EM.totals();
+      var goals = EM.state.goals;
+      var pays = EM.state.payments;
+      var h = '';
+      h += '<h1 class="screen-title">Plan</h1><p class="screen-sub">Every payment you recorded, and where it went</p>';
+
+      h += '<div class="card"><div class="stat-row">' +
+        '<div class="stat"><div class="k">Earned</div><div class="v small">' + EM.inr(t.earned) + '</div><div class="sub">' + t.count + ' payments</div></div>' +
+        '<div class="stat"><div class="k">Work costs</div><div class="v small">' + EM.inr(t.cost) + '</div><div class="sub">cost of earning</div></div>' +
+        '<div class="stat"><div class="k">Saved</div><div class="v small">' + EM.inr(t.savings) + '</div><div class="sub">' + (goals.length ? goals.length + ' goals' : 'no goal yet') + '</div></div>' +
+        '</div>' +
+        '<div class="split-bar" style="margin-top:14px">' +
+          '<i class="s1" style="width:' + pct(t.savings, t.net) + '%"></i>' +
+          '<i class="s2" style="width:' + pct(t.spending, t.net) + '%"></i>' +
+          '<i class="s3" style="width:' + pct(t.available, t.net) + '%"></i>' +
+        '</div>' +
+        '<div class="legend"><span><i style="background:#34D399"></i>Savings ' + EM.inr(t.savings) + '</span>' +
+        '<span><i style="background:#67E8F9"></i>Spending ' + EM.inr(t.spending) + '</span>' +
+        '<span><i style="background:rgba(255,255,255,.35)"></i>Unallocated ' + EM.inr(t.available) + '</span></div>' +
+        '<p class="muted" style="margin-top:12px">A calculation from your own entries, not a recommendation.</p>' +
+        '<div class="actions" style="margin-top:14px"><button class="btn btn-primary btn-sm" data-action="add-payment">Add payment</button>' +
+        '<button class="btn btn-soft btn-sm" data-action="add-expense">Record spending</button></div></div>';
+
+      /* split setting */
+      h += '<div class="card"><div class="card-head"><span class="h3">Your default split</span><span class="tag">' + EM.state.split.savings + '/' + EM.state.split.spending + '</span></div>' +
+        '<p class="muted" style="margin-bottom:10px">Used to prefill new payments. You can change any payment afterwards.</p>' +
+        '<input type="range" id="split-range" min="0" max="100" step="5" value="' + EM.state.split.savings + '" style="width:100%" aria-label="Share of net income moved to savings">' +
+        '<div class="row" style="justify-content:space-between;margin-top:8px"><span class="muted">Savings <b style="color:var(--t1)">' + EM.state.split.savings + '%</b></span>' +
+        '<span class="muted">Spending <b style="color:var(--t1)">' + EM.state.split.spending + '%</b></span></div></div>';
+
+      /* goals */
+      h += '<div class="card"><div class="card-head"><span class="h3">Savings goals</span>' +
+        '<button class="link-btn" data-action="add-goal">New goal</button></div>';
+      if (!goals.length) {
+        h += '<p class="muted">No goals yet. A target and a date turn savings into progress you can see.</p>';
+      } else {
+        h += '<div class="list">';
+        goals.forEach(function (g) {
+          var saved = EM.goalSaved(g.id);
+          var pc = g.target ? Math.min(100, Math.round(saved / g.target * 100)) : 0;
+          h += '<button class="item" data-action="edit-goal" data-id="' + esc(g.id) + '" style="flex-direction:column;align-items:stretch;gap:8px">' +
+            '<div class="row" style="justify-content:space-between"><div class="grow"><div class="t">' + esc(g.name) + '</div>' +
+            '<div class="s">' + EM.inr(saved) + ' of ' + EM.inr(g.target) + (g.date ? ' \u00b7 by ' + EM.prettyDate(g.date) : '') + '</div></div>' +
+            '<span class="tag ok">' + pc + '%</span></div>' +
+            '<div class="bar"><i style="width:' + pc + '%"></i></div></button>';
+        });
+        h += '</div>';
+      }
+      h += '</div>';
+
+      /* payments */
+      h += '<div class="card"><div class="card-head"><span class="h3">Payments</span>' +
+        '<button class="link-btn" data-action="add-payment">Add</button></div>';
+      if (!pays.length) {
+        h += '<p class="muted">Nothing recorded yet.</p>';
+      } else {
+        h += '<div class="list">';
+        pays.forEach(function (p) {
+          var left = Math.max(0, EM.net(p) - EM.num(p.savings) - EM.num(p.spending));
+          var goal = EM.state.goals.filter(function (g) { return g.id === p.goalId; })[0];
+          h += '<button class="item" data-action="edit-payment" data-id="' + esc(p.id) + '"><div class="ico">\u20b9</div><div class="grow">' +
+            '<div class="t">' + esc(p.source) + ' \u00b7 ' + EM.prettyDate(p.date) + '</div>' +
+            '<div class="s">net ' + EM.inr(EM.net(p)) + (EM.num(p.workCost) ? ' after ' + EM.inr(p.workCost) + ' cost' : '') +
+            (goal ? ' \u00b7 ' + esc(goal.name) : '') + (left > 0 ? ' \u00b7 ' + EM.inr(left) + ' unallocated' : '') + '</div></div>' +
+            '<div class="amt">' + EM.inr(p.amount) + '<small>' + EM.inr(p.savings) + ' saved</small></div></button>';
+        });
+        h += '</div>';
+      }
+      h += '</div>';
+
+      /* expenses */
+      h += '<div class="card"><div class="card-head"><span class="h3">Spending recorded</span>' +
+        '<button class="link-btn" data-action="add-expense">Add</button></div>';
+      if (!EM.state.expenses.length) {
+        h += '<p class="muted">Nothing recorded. Spending you log here shows up in your weekly reflection.</p>';
+      } else {
+        h += '<div class="list">';
+        EM.state.expenses.slice(0, 8).forEach(function (e) {
+          h += '<div class="item"><div class="ico" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:var(--t3)">\u2193</div>' +
+            '<div class="grow"><div class="t">' + esc(e.category) + '</div><div class="s">' + EM.prettyDate(e.date) + (e.note ? ' \u00b7 ' + esc(e.note) : '') + '</div></div>' +
+            '<div class="amt">' + EM.inr(e.amount) + '<small><button class="link-btn" data-action="del-expense" data-id="' + esc(e.id) + '" aria-label="Delete">remove</button></small></div></div>';
+        });
+        h += '</div>';
+      }
+      h += '</div>';
+      return h;
+    }
+
+    function pct(part, whole) {
+      if (!whole) return 0;
+      return Math.max(0, Math.min(100, Math.round(part / whole * 100)));
+    }
+
+    window.EMVIEW = {
+      $: $, $$: $$, esc: esc, toast: toast, openSheet: openSheet, closeSheet: closeSheet,
+      paymentSheet: paymentSheet, goalSheet: goalSheet, expenseSheet: expenseSheet,
+      todayView: todayView, planView: planView, pct: pct, SOURCES: SOURCES, EXP_CATS: EXP_CATS
+    };
+  })();
+</script>
+<script>
+  /* EarnMap app - Learn, Progress, router, boot */
+  (function () {
+    var EM = window.EM, V = window.EMVIEW;
+    var $ = V.$, esc = V.esc, toast = V.toast;
+
+    /* ---------- Learn ---------- */
+    function learnView() {
+      var done = EM.doneCount(), total = EM.allLessons().length;
+      var h = '';
+      h += '<h1 class="screen-title">Learn</h1><p class="screen-sub">' + done + ' of ' + total + ' lessons finished</p>';
+      h += '<div class="card"><div class="card-head"><span class="h3">Your progress</span><span class="tag ok">' + (total ? Math.round(done / total * 100) : 0) + '%</span></div>' +
+        '<div class="bar lg"><i style="width:' + (total ? done / total * 100 : 0) + '%"></i></div>' +
+        '<p class="muted" style="margin-top:10px">Short lessons, plain language, Indian examples. Finish one and it stays finished on this device.</p></div>';
+
+      EM.TRACKS.forEach(function (t) {
+        var d = EM.trackDone(t);
+        h += '<button class="card track-card" data-action="track" data-id="' + esc(t.id) + '">' +
+          '<div class="row"><div class="ring">' + d + '/' + t.lessons.length + '</div>' +
+          '<div style="flex:1;min-width:0"><div class="t" style="font-weight:700;color:var(--t1);font-size:15.5px">' + esc(t.name) + '</div>' +
+          '<div class="s muted">' + esc(t.blurb) + '</div></div>' +
+          '<span class="muted">\u203a</span></div>' +
+          '<div class="bar" style="margin-top:12px"><i style="width:' + (d / t.lessons.length * 100) + '%"></i></div>' +
+          '</button>';
+      });
+      return h;
+    }
+
+    function trackView(id) {
+      var t = EM.TRACKS.filter(function (x) { return x.id === id; })[0];
+      if (!t) return '<p class="muted">Track not found.</p>';
+      var h = '<button class="back-link" data-action="learn">\u2039 Learn</button>';
+      h += '<h1 class="screen-title">' + esc(t.name) + '</h1><p class="screen-sub">' + esc(t.blurb) + '</p>';
+      h += '<div class="card"><div class="list">';
+      t.lessons.forEach(function (l) {
+        var key = t.id + "/" + l.id, done = EM.lessonDone(key);
+        h += '<button class="item" data-action="lesson" data-key="' + esc(key) + '">' +
+          '<div class="ico" style="' + (done ? '' : 'background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:var(--t3)') + '">' + (done ? "\u2713" : "\u25b6") + '</div>' +
+          '<div class="grow"><div class="t">' + esc(l.title) + '</div><div class="s">' + l.mins + ' min read' + (done ? ' \u00b7 finished' : '') + '</div></div>' +
+          '<span class="muted">\u203a</span></button>';
+      });
+      h += '</div></div>';
+      return h;
+    }
+
+    function lessonView(trackId, lessonId) {
+      var t = EM.TRACKS.filter(function (x) { return x.id === trackId; })[0];
+      if (!t) return '<p class="muted">Lesson not found.</p>';
+      var l = t.lessons.filter(function (x) { return x.id === lessonId; })[0];
+      if (!l) return '<p class="muted">Lesson not found.</p>';
+      var key = t.id + "/" + l.id, done = EM.lessonDone(key);
+      var h = '<button class="back-link" data-action="track" data-id="' + esc(t.id) + '">\u2039 ' + esc(t.name) + '</button>';
+      h += '<h1 class="screen-title" style="font-size:23px">' + esc(l.title) + '</h1>';
+      h += '<p class="screen-sub">' + l.mins + ' min \u00b7 ' + esc(t.name) + (done ? ' \u00b7 <span class="done-pill">Finished</span>' : '') + '</p>';
+      h += '<div class="card"><div class="lesson-body">';
+      l.body.forEach(function (p) { h += '<p>' + esc(p) + '</p>'; });
+      h += '<div class="takeaway"><b style="color:var(--mint)">Remember this: </b>' + esc(l.takeaway) + '</div>';
+      h += '<div class="example"><b>In rupees: </b>' + esc(l.example) + '</div>';
+      h += '</div>';
+      h += '<button class="btn ' + (done ? 'btn-soft' : 'btn-primary') + ' btn-block" data-action="toggle-lesson" data-key="' + esc(key) + '" style="margin-top:18px">' +
+        (done ? 'Mark as not finished' : 'Mark this lesson finished') + '</button>';
+      h += '</div>';
+      return h;
+    }
+
+    /* ---------- Progress ---------- */
+    function nextAction(week, prevWeek, totals) {
+      var goals = EM.state.goals;
+      if (!EM.state.payments.length) return "Add the last payment you received. One entry starts the whole loop.";
+      if (totals.available > 0) {
+        return EM.inr(totals.available) + " is still unallocated. Open Plan and send it to a goal, or record what you spent it on.";
+      }
+      var behind = null;
+      goals.forEach(function (g) {
+        if (!g.date || !g.target) return;
+        var start = EM.parseISO(EM.state.createdAt.slice(0, 10));
+        var end = EM.parseISO(g.date);
+        var span = Math.max(1, EM.daysBetween(start, end));
+        var gone = Math.max(0, Math.min(span, EM.daysBetween(start, new Date())));
+        var expected = g.target * (gone / span);
+        var saved = EM.goalSaved(g.id);
+        if (saved < expected * 0.9) behind = { g: g, gap: expected - saved, saved: saved, expected: expected };
+      });
+      if (behind) {
+        return "“" + behind.g.name + "” needs about " + EM.inr(behind.expected) + " saved by today to stay on pace, and it has " +
+          EM.inr(behind.saved) + ". Add roughly " + EM.inr(Math.ceil(behind.gap / 4 / 50) * 50) + " a week to close the gap.";
+      }
+      var next = EM.nextLesson();
+      if (next) return "Read “" + next.lesson.title + "” (" + next.lesson.mins + " min). It is the next lesson in " + next.track.name + ".";
+      if (week.payments === 0) return "No payment recorded this week yet. Add one when money next arrives, before you spend any of it.";
+      return "You are on track. Record each payment the day it arrives and finish one lesson this week.";
+    }
+
+    function progressView() {
+      var t = EM.totals();
+      var weeks = EM.lastWeeks(6);
+      var max = Math.max.apply(null, weeks.map(function (w) { return w.data.net; }).concat([1]));
+      var start = EM.startOfWeek(new Date());
+      var prevStart = new Date(start.getFullYear(), start.getMonth(), start.getDate() - 7);
+      var week = EM.weekSlice(start), prev = EM.weekSlice(prevStart);
+      var planned = week.savings + week.spending;
+      var action = nextAction(week, prev, t);
+      var totalLessons = EM.allLessons().length, doneLessons = EM.doneCount();
+
+      var h = '<h1 class="screen-title">Progress</h1><p class="screen-sub">Everything you have recorded, added up</p>';
+
+      h += '<div class="card"><div class="stat-row">' +
+        '<div class="stat"><div class="k">Earned</div><div class="v small">' + EM.inr(t.earned) + '</div><div class="sub">all time</div></div>' +
+        '<div class="stat"><div class="k">Net kept</div><div class="v small">' + EM.inr(t.net) + '</div><div class="sub">after work costs</div></div>' +
+        '<div class="stat"><div class="k">Saved</div><div class="v small">' + EM.inr(t.savings) + '</div><div class="sub">' + EM.state.goals.length + ' goals</div></div>' +
+        '</div>' +
+        '<div class="stat-row" style="margin-top:10px">' +
+        '<div class="stat"><div class="k">Spending set aside</div><div class="v small">' + EM.inr(t.spending) + '</div><div class="sub">planned</div></div>' +
+        '<div class="stat"><div class="k">Logged spending</div><div class="v small">' + EM.inr(EM.expensesTotal()) + '</div><div class="sub">' + EM.state.expenses.length + ' entries</div></div>' +
+        '<div class="stat"><div class="k">Unallocated</div><div class="v small">' + EM.inr(t.available) + '</div><div class="sub">to assign</div></div>' +
+        '</div></div>';
+
+      h += '<div class="card"><div class="card-head"><span class="h3">Last 6 weeks, net income</span></div><div class="chart">';
+      weeks.forEach(function (w) {
+        var v = w.data.net, height = Math.round(v / max * 100);
+        h += '<div class="col" title="' + EM.inr(v) + '"><i style="height:' + Math.max(3, height) + '%"></i><span>' + w.start.getDate() + ' ' + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][w.start.getMonth()] + '</span></div>';
+      });
+      h += '</div><p class="muted" style="margin-top:10px">Bars are your own recorded payments, grouped by week starting Monday.</p></div>';
+
+      h += '<div class="card"><div class="card-head"><span class="h3">This week\u2019s reflection</span><span class="tag">' + EM.prettyDate(EM.iso(start)) + '</span></div>' +
+        '<div class="list">' +
+          row("You planned", EM.inr(planned) + " across savings and spending", planned > 0) +
+          row("You recorded", EM.inr(week.net) + " net from " + week.payments + " payment" + (week.payments === 1 ? "" : "s"), week.payments > 0) +
+          row("You logged spending", EM.inr(week.expenses), week.expenses > 0) +
+          row("Last week for comparison", EM.inr(prev.net) + " net", prev.net > 0) +
+        '</div>' +
+        '<div class="calc" style="margin-top:14px;align-items:flex-start;flex-direction:column;gap:4px"><span class="big-label" style="color:var(--mint)">One next action</span>' +
+        '<span style="font-size:14.5px;color:var(--t1)">' + esc(action) + '</span></div></div>';
+
+      h += '<div class="card"><div class="card-head"><span class="h3">Learning</span><span class="tag ok">' + doneLessons + '/' + totalLessons + '</span></div>' +
+        '<div class="bar lg"><i style="width:' + (totalLessons ? doneLessons / totalLessons * 100 : 0) + '%"></i></div>' +
+        '<p class="muted" style="margin-top:10px">Lessons finished are stored on this device with your payments.</p></div>';
+
+      h += '<div class="card"><div class="h3">Your data</div>' +
+        '<p class="muted" style="margin:6px 0 12px">Everything here lives in this browser on this device. There is no account and no sync, so clearing site data or switching phones starts fresh.</p>' +
+        '<div class="actions"><button class="btn btn-soft btn-sm" data-action="export">Download a copy</button>' +
+        '<button class="btn btn-danger btn-sm" data-action="reset">Reset all data</button></div></div>';
+
+      return h;
+    }
+
+    function row(k, v, ok) {
+      return '<div class="row" style="justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.07)">' +
+        '<span class="muted">' + esc(k) + '</span><b style="color:' + (ok ? 'var(--t1)' : 'var(--t3)') + ';font-size:14px;text-align:right">' + esc(v) + '</b></div>';
+    }
+
+    /* ---------- settings ---------- */
+    function settingsSheet() {
+      var h = '<div class="stack">' +
+        '<p class="muted">EarnMap keeps your payments, goals and lesson progress in this browser on this device. No account, no sync, no bank connection.</p>' +
+        '<div class="actions"><button class="btn btn-soft btn-sm" data-action="export">Download a copy of my data</button></div>' +
+        '<button class="btn btn-danger btn-block" data-action="reset">Reset all data</button>' +
+        '<a class="btn btn-ghost btn-block" href="./">Back to the EarnMap site</a>' +
+        '</div>';
+      V.openSheet("Settings", h);
+    }
+
+    /* ---------- router ---------- */
+    var TABS = [
+      { id: "today", label: "Today", icon: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/>' },
+      { id: "plan", label: "Plan", icon: '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3.5v3M16 3.5v3M3.5 10h17"/>' },
+      { id: "learn", label: "Learn", icon: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5V5.5"/>' },
+      { id: "progress", label: "Progress", icon: '<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>' }
+    ];
+
+    function navHTML(active) {
+      return '<div class="tabbar"><nav class="tabbar-inner" aria-label="Main">' + TABS.map(function (t) {
+        return '<button class="tab" data-nav="' + t.id + '"' + (active === t.id ? ' aria-current="page"' : '') + '>' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true">' + t.icon + '</svg><span>' + t.label + '</span></button>';
+      }).join("") + '</nav></div>';
+    }
+
+    function currentRoute() {
+      var hash = (location.hash || "#/today").replace(/^#\/?/, "");
+      var parts = hash.split("/").filter(Boolean);
+      return { name: parts[0] || "today", a: parts[1], b: parts[2] };
+    }
+
+    function render() {
+      var r = currentRoute();
+      var view = $("#view");
+      var h = "";
+      var active = r.name;
+      if (r.name === "plan") h = V.planView();
+      else if (r.name === "learn") h = learnView();
+      else if (r.name === "progress") h = progressView();
+      else if (r.name === "track") { h = trackView(r.a); active = "learn"; }
+      else if (r.name === "lesson") { h = lessonView(r.a, r.b); active = "learn"; }
+      else h = V.todayView();
+      view.innerHTML = h;
+      var nav = $("#tabbar-slot");
+      nav.innerHTML = navHTML(active);
+      window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+
+      var range = $("#split-range");
+      if (range) {
+        range.addEventListener("input", function () {
+          var pctSavings = Number(range.value);
+          EM.setSplit(pctSavings);
+          var tag = range.closest(".card").querySelector(".tag");
+          if (tag) tag.textContent = pctSavings + "/" + (100 - pctSavings);
+          var labels = range.closest(".card").querySelectorAll(".muted b");
+          if (labels.length === 2) { labels[0].textContent = pctSavings + "%"; labels[1].textContent = (100 - pctSavings) + "%"; }
+        });
+        range.addEventListener("change", function () { toast("Default split saved."); });
+      }
+    }
+
+    function go(route) {
+      if (location.hash === "#/" + route) render();
+      else location.hash = "#/" + route;
+    }
+
+    /* ---------- events ---------- */
+    document.addEventListener("click", function (e) {
+      var el = e.target.closest("[data-action],[data-nav]");
+      if (!el) return;
+      if (el.getAttribute("data-nav")) { go(el.getAttribute("data-nav")); return; }
+      var action = el.getAttribute("data-action");
+      var id = el.getAttribute("data-id");
+      var key = el.getAttribute("data-key");
+      if (action === "add-payment") V.paymentSheet();
+      else if (action === "edit-payment") V.paymentSheet(id);
+      else if (action === "add-goal") V.goalSheet();
+      else if (action === "edit-goal") V.goalSheet(id);
+      else if (action === "add-expense") V.expenseSheet();
+      else if (action === "del-expense") {
+        if (confirm("Remove this spending entry?")) { EM.removeExpense(id); toast("Spending entry removed."); render(); }
+      }
+      else if (action === "plan") go("plan");
+      else if (action === "learn") go("learn");
+      else if (action === "track") go("track/" + id);
+      else if (action === "lesson") { var parts = key.split("/"); go("lesson/" + parts[0] + "/" + parts[1]); }
+      else if (action === "toggle-lesson") {
+        EM.toggleLesson(key);
+        toast(EM.lessonDone(key) ? "Lesson finished." : "Lesson marked unfinished.");
+        render();
+      }
+      else if (action === "seed") {
+        EM.seedExample();
+        toast("Example loaded. Edit or delete anything in Plan.");
+        go("today");
+      }
+      else if (action === "settings") settingsSheet();
+      else if (action === "reset") {
+        if (confirm("Delete every payment, goal, spending entry and lesson mark on this device?")) {
+          EM.resetAll(); V.closeSheet(); toast("All data cleared."); go("today");
+        }
+      }
+      else if (action === "export") {
+        var blob = new Blob([JSON.stringify(EM.state, null, 2)], { type: "application/json" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "earnmap-data-" + EM.todayISO() + ".json";
+        document.body.appendChild(a); a.click(); a.remove();
+        toast("Copy downloaded.");
+      }
+    });
+
+    window.addEventListener("hashchange", function () { render(); });
+
+    /* ---------- boot ---------- */
+    EM.init();
+    if (!location.hash) location.hash = "#/today";
+    render();
+    window.EMRENDER = render;
+  })();
+</script>
+</body>
+</html>
