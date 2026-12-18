@@ -1255,11 +1255,11 @@
 
       if (topGoal) {
         var saved = EM.goalSaved(topGoal.id);
-        var pct = topGoal.target ? Math.min(100, Math.round(saved / topGoal.target * 100)) : 0;
-        h += '<div class="card"><div class="card-head"><span class="h3">' + esc(topGoal.name) + '</span><span class="tag">' + pct + '%</span></div>' +
+        var pct = topGoal.target ? Math.min(100, saved / topGoal.target * 100) : 0;
+        h += '<div class="card"><div class="card-head"><span class="h3">' + esc(topGoal.name) + '</span><span class="tag">' + pctLabel(saved, topGoal.target) + '</span></div>' +
           '<div class="row" style="justify-content:space-between;align-items:baseline"><div class="big-amount">' + EM.inr(saved) + '</div>' +
           '<div class="muted">of ' + EM.inr(topGoal.target) + (topGoal.date ? ' \u00b7 by ' + EM.prettyDate(topGoal.date) : '') + '</div></div>' +
-          '<div class="bar lg" style="margin-top:12px"><i style="width:' + pct + '%"></i></div>' +
+          '<div class="bar lg" style="margin-top:12px"><i style="width:' + Math.max(pct, saved > 0 ? 1.5 : 0) + '%"></i></div>' +
           '<button class="btn btn-soft btn-sm" data-action="plan" style="margin-top:14px">Open Plan</button></div>';
       } else if (EM.state.payments.length) {
         h += '<div class="card"><div class="h3">No savings goal yet</div>' +
@@ -1329,12 +1329,12 @@
         h += '<div class="list">';
         goals.forEach(function (g) {
           var saved = EM.goalSaved(g.id);
-          var pc = g.target ? Math.min(100, Math.round(saved / g.target * 100)) : 0;
+          var pc = g.target ? Math.min(100, saved / g.target * 100) : 0;
           h += '<button class="item" data-action="edit-goal" data-id="' + esc(g.id) + '" style="flex-direction:column;align-items:stretch;gap:8px">' +
             '<div class="row" style="justify-content:space-between"><div class="grow"><div class="t">' + esc(g.name) + '</div>' +
             '<div class="s">' + EM.inr(saved) + ' of ' + EM.inr(g.target) + (g.date ? ' \u00b7 by ' + EM.prettyDate(g.date) : '') + '</div></div>' +
-            '<span class="tag ok">' + pc + '%</span></div>' +
-            '<div class="bar"><i style="width:' + pc + '%"></i></div></button>';
+            '<span class="tag ok">' + pctLabel(saved, g.target) + '</span></div>' +
+            '<div class="bar"><i style="width:' + Math.max(pc, saved > 0 ? 1.5 : 0) + '%"></i></div></button>';
         });
         h += '</div>';
       }
@@ -1378,6 +1378,14 @@
       return h;
     }
 
+    function pctLabel(saved, target) {
+      if (!target) return "0%";
+      var p = saved / target * 100;
+      if (p <= 0) return "0%";
+      if (p < 1) return "<1%";
+      return Math.round(p) + "%";
+    }
+
     function pct(part, whole) {
       if (!whole) return 0;
       return Math.max(0, Math.min(100, Math.round(part / whole * 100)));
@@ -1386,7 +1394,7 @@
     window.EMVIEW = {
       $: $, $$: $$, esc: esc, toast: toast, openSheet: openSheet, closeSheet: closeSheet,
       paymentSheet: paymentSheet, goalSheet: goalSheet, expenseSheet: expenseSheet,
-      todayView: todayView, planView: planView, pct: pct, SOURCES: SOURCES, EXP_CATS: EXP_CATS
+      todayView: todayView, planView: planView, pct: pct, pctLabel: pctLabel, SOURCES: SOURCES, EXP_CATS: EXP_CATS
     };
   })();
 </script>
@@ -1510,7 +1518,7 @@
       h += '<div class="card"><div class="card-head"><span class="h3">Last 6 weeks, net income</span></div><div class="chart">';
       weeks.forEach(function (w) {
         var v = w.data.net, height = Math.round(v / max * 100);
-        h += '<div class="col" title="' + EM.inr(v) + '"><i style="height:' + Math.max(3, height) + '%"></i><span>' + w.start.getDate() + ' ' + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][w.start.getMonth()] + '</span></div>';
+        h += '<div class="col" title="' + EM.inr(v) + '"><i style="height:' + (v ? Math.max(4, height) : 0) + '%;' + (v ? '' : 'opacity:.25') + '"></i><span>' + w.start.getDate() + ' ' + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][w.start.getMonth()] + '</span></div>';
       });
       h += '</div><p class="muted" style="margin-top:10px">Bars are your own recorded payments, grouped by week starting Monday.</p></div>';
 
